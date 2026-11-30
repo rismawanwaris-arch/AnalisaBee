@@ -19,14 +19,21 @@ interface PointsSettings {
  *  the HTTP cache backs up a fresh page load.
  *
  *  The settings themselves (cut-off day, rate, targets) are shared across
- *  both cabang — `branch` is only forwarded so a Cimahi-only custom role
- *  (holding points_cimahi, not points) isn't blocked from reading it. */
-export function usePointsSettings(branch?: "BANDUNG" | "CIMAHI") {
+ *  both cabang — `branch` and `category` are forwarded so a scoped custom role
+ *  (e.g. holding `points_sp` or `points_cimahi`, not `points`) isn't blocked
+ *  from reading it. */
+export function usePointsSettings(
+  branch?: "BANDUNG" | "CIMAHI",
+  category?: "PETSHOP" | "AKSESORIS" | "SP_VOUCHER" | "TG",
+) {
   return useQuery({
-    queryKey: ["points-settings", branch ?? "default"],
+    queryKey: ["points-settings", branch ?? "default", category ?? "all"],
     queryFn: async (): Promise<PointsSettings> => {
-      const params = branch ? `?branch=${branch}` : "";
-      const res = await fetch(`/api/points/settings${params}`);
+      const search = new URLSearchParams();
+      if (branch) search.set("branch", branch);
+      if (category) search.set("category", category);
+      const qs = search.toString();
+      const res = await fetch(`/api/points/settings${qs ? `?${qs}` : ""}`);
       if (!res.ok) throw new Error("Gagal memuat pengaturan poin.");
       return res.json();
     },

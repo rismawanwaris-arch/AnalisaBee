@@ -109,7 +109,7 @@ export function SpPointsImport() {
           </div>
           <p className="text-xs text-muted mt-1 leading-relaxed">
             Pencocokan poin penjualan kartu perdana SP/Starterpack berdasarkan nomor penjualan.
-            Pastikan data penjualan POS sudah di-import terlebih dahulu.
+            Pastikan data penjualan POS sudah di-import terlebih dahulu. Tanggal poin otomatis mengikuti tanggal transaksi POS (kecuali kolom <code className="font-mono">Tanggal</code> diisi di Excel).
           </p>
         </div>
         <a

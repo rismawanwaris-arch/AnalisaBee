@@ -115,11 +115,6 @@ export async function importSpPointsFile(
     let totalPoints = 0;
     let totalQty = 0;
 
-    // Default point date to today UTC so imported activation points immediately appear
-    // in the current active month/period on Papan Poin.
-    const today = new Date();
-    const defaultDate = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
-
     // Track claimed qty per sale line in this current batch
     const batchClaimedBySaleId = new Map<number, number>();
 
@@ -228,8 +223,10 @@ export async function importSpPointsFile(
 
       batchClaimedBySaleId.set(pickedSale.id, batchClaimed + row.qty);
 
-      // Determine point date: prefer explicit row date if given, otherwise today's date
-      const pointDate = row.tanggal ?? defaultDate;
+      // Default to the linked POS sale's tanggal unless the Excel explicitly sets a
+      // Tanggal column — otherwise uploading last period's sales after the cut-off
+      // leaks previous-period SP points into the new period.
+      const pointDate = row.tanggal ?? pickedSale.tanggal;
 
       validRecords.push({
         noPenjualan: row.noPenjualan.trim(),

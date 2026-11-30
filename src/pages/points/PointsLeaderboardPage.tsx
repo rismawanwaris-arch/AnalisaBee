@@ -88,7 +88,7 @@ export function PointsLeaderboardPage({ branch = "BANDUNG", category }: PointsLe
   // Default to 1 (plain calendar month) until the real cut-off day loads —
   // matches prior behavior for the common case and self-corrects below once
   // periodStartDay is known.
-  const { data: settings } = usePointsSettings(branch);
+  const { data: settings } = usePointsSettings(branch, category);
   const periodStartDay = settings?.periodStartDay ?? 1;
   // Configurable in Settings ("Nilai Rupiah per Poin") — admin-only estimate
   // of the incentive value, never sent to the public Papan Poin endpoint.

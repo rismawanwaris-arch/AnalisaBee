@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { computeItemPoints, computeMonthPeriod, computeWeekPeriod, classifyItemCategory, isTGItem } from "./points";
+import { describe, expect, it, vi } from "vitest";
+import { computeItemPoints, computeMonthPeriod, computeCurrentMonthPeriod, computeWeekPeriod, classifyItemCategory, isTGItem } from "./points";
 
 describe("computeItemPoints", () => {
   const items = [
@@ -224,5 +224,30 @@ describe("isTGItem", () => {
     expect(isTGItem("Kabel Data Robot")).toBe(false);
     expect(isTGItem("TWS Robot Airbuds")).toBe(false);
     expect(isTGItem("Charger Robot RT-A20C")).toBe(false);
+  });
+});
+
+describe("computeCurrentMonthPeriod rollover", () => {
+  it("rolls over cleanly on the periodStartDay boundary", () => {
+    try {
+      vi.useFakeTimers();
+
+      vi.setSystemTime(new Date("2026-11-28T10:00:00+07:00"));
+      const beforeRollover = computeCurrentMonthPeriod(29);
+      expect(beforeRollover.from.toISOString().slice(0, 10)).toBe("2026-10-29");
+      expect(beforeRollover.to.toISOString().slice(0, 10)).toBe("2026-11-28");
+
+      vi.setSystemTime(new Date("2026-11-29T00:05:00+07:00"));
+      const onRollover = computeCurrentMonthPeriod(29);
+      expect(onRollover.from.toISOString().slice(0, 10)).toBe("2026-11-29");
+      expect(onRollover.to.toISOString().slice(0, 10)).toBe("2026-12-28");
+
+      vi.setSystemTime(new Date("2026-11-30T10:56:00+07:00"));
+      const dayAfter = computeCurrentMonthPeriod(29);
+      expect(dayAfter.from.toISOString().slice(0, 10)).toBe("2026-11-29");
+      expect(dayAfter.to.toISOString().slice(0, 10)).toBe("2026-12-28");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
