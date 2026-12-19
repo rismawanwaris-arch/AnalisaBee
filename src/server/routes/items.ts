@@ -14,7 +14,8 @@ itemsRouter.get("/api/items", requireAnyFeature(["items", "outlets", "employees"
   try {
     const q = typeof req.query.q === "string" ? req.query.q : "";
     const limit = Math.min(Math.max(1, Number(req.query.limit) || 20), 50);
-    const items = await searchItems(q, limit);
+    const branch = req.query.branch === "BANDUNG" || req.query.branch === "CIMAHI" ? req.query.branch : undefined;
+    const items = await searchItems(q, limit, branch);
     return res.json(items);
   } catch (err) {
     return sendError(res, 500, err, "Gagal mencari item.");

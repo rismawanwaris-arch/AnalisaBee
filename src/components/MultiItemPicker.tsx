@@ -13,11 +13,20 @@ interface MultiItemPickerProps {
   inputId?: string;
 }
 
+type BranchFilter = "ALL" | "BANDUNG" | "CIMAHI";
+
+const BRANCH_TABS: { key: BranchFilter; label: string }[] = [
+  { key: "ALL", label: "Semua" },
+  { key: "BANDUNG", label: "Bandung" },
+  { key: "CIMAHI", label: "Cimahi" },
+];
+
 /** Searchable multi-select item dropdown with checkboxes; displays up to 8 rows
  *  in a scrollable viewport so users can browse or search without crowding the page. */
 export function MultiItemPicker({ selected, onChange, placeholder, inputId }: MultiItemPickerProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [branchFilter, setBranchFilter] = useState<BranchFilter>("ALL");
   const [options, setOptions] = useState<ItemOption[]>([]);
   const [loading, setLoading] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -47,10 +56,14 @@ export function MultiItemPicker({ selected, onChange, placeholder, inputId }: Mu
     const timer = setTimeout(async () => {
       setLoading(true);
       try {
-        const res = await fetch(
-          `/api/items?q=${encodeURIComponent(query.trim())}&limit=50`,
-          { signal: ctrl.signal },
-        );
+        const params = new URLSearchParams({
+          q: query.trim(),
+          limit: "50",
+        });
+        if (branchFilter !== "ALL") {
+          params.set("branch", branchFilter);
+        }
+        const res = await fetch(`/api/items?${params}`, { signal: ctrl.signal });
         if (res.ok && !ctrl.signal.aborted) {
           setOptions(await res.json());
         }
@@ -67,20 +80,24 @@ export function MultiItemPicker({ selected, onChange, placeholder, inputId }: Mu
       clearTimeout(timer);
       ctrl.abort();
     };
-  }, [open, query]);
+  }, [open, query, branchFilter]);
 
   const selectedIds = useMemo(() => new Set(selected.map((i) => i.id)), [selected]);
 
-  // When not searching, pin already-selected items at the top so the user can
-  // immediately see and uncheck them alongside the browsable list.
+  // When not searching, pin already-selected items (matching the active branch
+  // filter) at the top so the user can immediately see and uncheck them.
   const displayOptions = useMemo(() => {
     if (query.trim()) return options;
     const optionIds = new Set(options.map((o) => o.id));
-    const pinnedOnly = selected.filter((s) => !optionIds.has(s.id));
+    const matchingSelected =
+      branchFilter === "ALL"
+        ? selected
+        : selected.filter((s) => s.branch === branchFilter);
+    const pinnedOnly = matchingSelected.filter((s) => !optionIds.has(s.id));
     const selectedInOptions = options.filter((o) => selectedIds.has(o.id));
     const rest = options.filter((o) => !selectedIds.has(o.id));
     return [...pinnedOnly, ...selectedInOptions, ...rest];
-  }, [options, query, selected, selectedIds]);
+  }, [options, query, selected, selectedIds, branchFilter]);
 
   function toggleItem(item: ItemOption) {
     if (selectedIds.has(item.id)) {
@@ -164,6 +181,22 @@ export function MultiItemPicker({ selected, onChange, placeholder, inputId }: Mu
               placeholder="Ketik nama atau kode item..."
               className="w-full rounded-lg border border-border/80 bg-surface px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent"
             />
+            <div className="grid grid-cols-3 gap-1 rounded-lg bg-surface p-0.5 border border-border/60">
+              {BRANCH_TABS.map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setBranchFilter(tab.key)}
+                  className={`rounded-md py-1 text-[11px] font-medium transition-colors ${
+                    branchFilter === tab.key
+                      ? "bg-accent text-accent-foreground shadow-2xs font-semibold"
+                      : "text-muted hover:text-foreground"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
             <div className="flex items-center justify-between px-0.5 text-[10px] text-muted">
               <span>
                 {selected.length > 0 ? `${selected.length} item dipilih` : "Ceklis 1 atau lebih item"}

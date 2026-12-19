@@ -24,6 +24,7 @@ vi.mock("../prisma", () => ({
 }));
 
 import { getOutletDetail, getOutletSummary, parseItemIdsParam } from "./outlets";
+import { searchItems } from "./items";
 
 describe("parseItemIdsParam", () => {
   it("parses comma-separated positive integers and deduplicates", () => {
@@ -131,5 +132,33 @@ describe("getOutletDetail multi-item filter", () => {
         }),
       }),
     );
+  });
+});
+
+describe("searchItems branch filter", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("filters by branch when BANDUNG or CIMAHI is passed, and omits branch for all", async () => {
+    mockPrisma.item.findMany.mockResolvedValue([]);
+
+    await searchItems("ufone", 50, "BANDUNG");
+    expect(mockPrisma.item.findMany).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({ isHidden: false, branch: "BANDUNG" }),
+      }),
+    );
+
+    await searchItems("ufone", 50, "CIMAHI");
+    expect(mockPrisma.item.findMany).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({ isHidden: false, branch: "CIMAHI" }),
+      }),
+    );
+
+    await searchItems("", 50);
+    const lastWhere = mockPrisma.item.findMany.mock.calls.at(-1)?.[0]?.where;
+    expect(lastWhere).toEqual({ isHidden: false });
   });
 });

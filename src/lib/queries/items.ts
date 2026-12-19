@@ -4,10 +4,11 @@ import { parseMasterItemBuffer } from "@/lib/parseMasterItems";
 
 export type ItemBranch = "BANDUNG" | "CIMAHI";
 
-export async function searchItems(q: string, limit = 20) {
+export async function searchItems(q: string, limit = 20, branch?: ItemBranch) {
   return prisma.item.findMany({
     where: {
       isHidden: false,
+      ...(branch ? { branch } : {}),
       ...(q
         ? {
             OR: [
