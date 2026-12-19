@@ -1,0 +1,232 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { ItemOption } from "./ItemPicker";
+
+const BRANCH_LABEL: Record<ItemOption["branch"], string> = {
+  BANDUNG: "Bandung",
+  CIMAHI: "Cimahi",
+};
+
+interface MultiItemPickerProps {
+  selected: ItemOption[];
+  onChange: (items: ItemOption[]) => void;
+  placeholder?: string;
+  inputId?: string;
+}
+
+/** Searchable multi-select item dropdown with checkboxes; displays up to 8 rows
+ *  in a scrollable viewport so users can browse or search without crowding the page. */
+export function MultiItemPicker({ selected, onChange, placeholder, inputId }: MultiItemPickerProps) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [options, setOptions] = useState<ItemOption[]>([]);
+  const [loading, setLoading] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    function onClickOutside(e: MouseEvent) {
+      if (boxRef.current && !boxRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    }
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("mousedown", onClickOutside);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onClickOutside);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const ctrl = new AbortController();
+    const delay = query.trim() ? 220 : 0;
+    const timer = setTimeout(async () => {
+      setLoading(true);
+      try {
+        const res = await fetch(
+          `/api/items?q=${encodeURIComponent(query.trim())}&limit=50`,
+          { signal: ctrl.signal },
+        );
+        if (res.ok && !ctrl.signal.aborted) {
+          setOptions(await res.json());
+        }
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          // ignore network hiccup
+        }
+      } finally {
+        if (!ctrl.signal.aborted) setLoading(false);
+      }
+    }, delay);
+
+    return () => {
+      clearTimeout(timer);
+      ctrl.abort();
+    };
+  }, [open, query]);
+
+  const selectedIds = useMemo(() => new Set(selected.map((i) => i.id)), [selected]);
+
+  // When not searching, pin already-selected items at the top so the user can
+  // immediately see and uncheck them alongside the browsable list.
+  const displayOptions = useMemo(() => {
+    if (query.trim()) return options;
+    const optionIds = new Set(options.map((o) => o.id));
+    const pinnedOnly = selected.filter((s) => !optionIds.has(s.id));
+    const selectedInOptions = options.filter((o) => selectedIds.has(o.id));
+    const rest = options.filter((o) => !selectedIds.has(o.id));
+    return [...pinnedOnly, ...selectedInOptions, ...rest];
+  }, [options, query, selected, selectedIds]);
+
+  function toggleItem(item: ItemOption) {
+    if (selectedIds.has(item.id)) {
+      onChange(selected.filter((i) => i.id !== item.id));
+    } else {
+      onChange([...selected, item]);
+    }
+  }
+
+  function openDropdown() {
+    setOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setTimeout(() => searchInputRef.current?.focus(), 0);
+      }
+      return next;
+    });
+  }
+
+  const triggerLabel =
+    selected.length === 0
+      ? placeholder ?? "Pilih atau cari item..."
+      : selected.length === 1
+        ? selected[0].name
+        : `${selected.length} item dipilih`;
+
+  return (
+    <div ref={boxRef} className="relative">
+      <div className="relative flex items-center">
+        <button
+          id={inputId}
+          type="button"
+          onClick={openDropdown}
+          aria-expanded={open}
+          aria-haspopup="listbox"
+          className={`w-full rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 pr-12 text-xs text-left truncate focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+            selected.length === 0 ? "text-muted/70" : "text-foreground font-medium"
+          }`}
+          title={selected.length > 0 ? selected.map((i) => i.name).join(", ") : undefined}
+        >
+          {triggerLabel}
+        </button>
+
+        {selected.length > 0 && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onChange([]);
+            }}
+            aria-label="Hapus semua item terpilih"
+            className="absolute right-6 top-1/2 -translate-y-1/2 text-muted hover:text-foreground text-xs px-1"
+          >
+            ✕
+          </button>
+        )}
+
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          className={`pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted transition-transform ${
+            open ? "rotate-180" : ""
+          }`}
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </div>
+
+      {open && (
+        <div className="absolute z-30 mt-1.5 w-full min-w-80 rounded-xl border border-border/80 bg-surface/95 backdrop-blur-md shadow-xl overflow-hidden">
+          <div className="p-2 border-b border-border/60 space-y-1.5 bg-surface-subtle/40">
+            <input
+              ref={searchInputRef}
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Ketik nama atau kode item..."
+              className="w-full rounded-lg border border-border/80 bg-surface px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent"
+            />
+            <div className="flex items-center justify-between px-0.5 text-[10px] text-muted">
+              <span>
+                {selected.length > 0 ? `${selected.length} item dipilih` : "Ceklis 1 atau lebih item"}
+              </span>
+              {selected.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => onChange([])}
+                  className="text-rose-500 hover:underline font-medium"
+                >
+                  Hapus semua
+                </button>
+              )}
+            </div>
+          </div>
+
+          {loading && displayOptions.length === 0 ? (
+            <div className="px-3.5 py-4 text-xs text-muted text-center">Memuat item...</div>
+          ) : displayOptions.length === 0 ? (
+            <div className="px-3.5 py-4 text-xs text-muted text-center">Item tidak ditemukan.</div>
+          ) : (
+            <ul
+              role="listbox"
+              aria-multiselectable="true"
+              className="max-h-[288px] overflow-y-auto py-1 divide-y divide-border/40"
+            >
+              {displayOptions.map((opt) => {
+                const checked = selectedIds.has(opt.id);
+                return (
+                  <li key={opt.id} role="option" aria-selected={checked}>
+                    <button
+                      type="button"
+                      onClick={() => toggleItem(opt)}
+                      className={`w-full min-h-[36px] text-left px-3 py-1.5 text-xs hover:bg-surface-hover flex items-center gap-2.5 transition-colors ${
+                        checked ? "bg-accent/5" : ""
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        readOnly
+                        tabIndex={-1}
+                        className="h-3.5 w-3.5 rounded border-border accent-accent shrink-0 pointer-events-none"
+                      />
+                      <span className="truncate font-medium text-foreground flex-1" title={opt.name}>
+                        {opt.name}
+                      </span>
+                      <span className="flex items-center gap-1 shrink-0">
+                        <span className="text-[10px] font-medium text-muted/80 bg-surface-subtle px-1.5 py-0.5 rounded border border-border/40">
+                          {BRANCH_LABEL[opt.branch]}
+                        </span>
+                        <span className="text-[10px] font-mono text-muted bg-surface-subtle px-1.5 py-0.5 rounded border border-border/50">
+                          {opt.code}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

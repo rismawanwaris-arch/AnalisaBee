@@ -3,7 +3,7 @@
 // ==========================================
 import { Router } from "express";
 import { prisma } from "../../lib/prisma";
-import { getOutletList, getOutletDetail, getOutletSummary } from "../../lib/queries/outlets";
+import { getOutletList, getOutletDetail, getOutletSummary, parseItemIdsParam } from "../../lib/queries/outlets";
 import { resolveUserPermissions, hasFeature } from "../../lib/permissions";
 import { requireAuth, requireFeature, requireMaster, cacheBriefly, parseDateParam, logActivity, sendError } from "../middleware";
 
@@ -45,6 +45,7 @@ outletsRouter.get("/api/outlets/summary", requireFeature("outlets"), async (req,
       to = new Date(Date.UTC(now.getFullYear(), now.getMonth() + 1, 0));
     }
     const itemId = req.query.itemId ? Number(req.query.itemId) : undefined;
+    const itemIds = parseItemIdsParam(req.query.itemIds);
     const employeeId = req.query.employeeId ? Number(req.query.employeeId) : undefined;
     const subtotalMin = req.query.subtotalMin ? Number(req.query.subtotalMin) : undefined;
     const subtotalMax = req.query.subtotalMax ? Number(req.query.subtotalMax) : undefined;
@@ -53,7 +54,7 @@ outletsRouter.get("/api/outlets/summary", requireFeature("outlets"), async (req,
     const itemKeyword = typeof req.query.itemKeyword === "string" && req.query.itemKeyword.trim()
       ? req.query.itemKeyword.trim()
       : undefined;
-    const rows = await getOutletSummary({ from, to, itemId, employeeId, subtotalMin, subtotalMax, itemGroup, brand, itemKeyword });
+    const rows = await getOutletSummary({ from, to, itemId, itemIds, employeeId, subtotalMin, subtotalMax, itemGroup, brand, itemKeyword });
     return res.json(rows);
   } catch (err) {
     return sendError(res, 500, err, "Gagal memuat performa outlet.");
@@ -114,6 +115,7 @@ outletsRouter.get("/api/outlets/:id", requireFeature("outlets"), async (req, res
       from,
       to,
       itemId: q.itemId ? Number(q.itemId) : undefined,
+      itemIds: parseItemIdsParam(q.itemIds),
       employeeId: q.employeeId ? Number(q.employeeId) : undefined,
       itemGroup: str(q.itemGroup),
       brand: str(q.brand),

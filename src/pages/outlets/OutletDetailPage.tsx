@@ -62,7 +62,7 @@ export function OutletDetailPage() {
   // keyword, category, employee) so the breakdown matches what was filtered.
   const apiQuery = useMemo(() => {
     const p = new URLSearchParams();
-    for (const k of ["from", "to", "itemId", "employeeId", "itemGroup", "itemKeyword"]) {
+    for (const k of ["from", "to", "itemId", "itemIds", "employeeId", "itemGroup", "itemKeyword"]) {
       const v = searchParams.get(k);
       if (v) p.set(k, v);
     }
@@ -70,7 +70,8 @@ export function OutletDetailPage() {
     return s ? `?${s}` : "";
   }, [searchParams]);
   const filterLabels = [
-    searchParams.get("itemName") && `item: ${searchParams.get("itemName")}`,
+    (searchParams.get("itemNames") || searchParams.get("itemName")) &&
+      `item: ${searchParams.get("itemNames") || searchParams.get("itemName")}`,
     searchParams.get("itemGroup") && `kategori: ${searchParams.get("itemGroup")}`,
     searchParams.get("itemKeyword") && `merk/kata kunci: ${searchParams.get("itemKeyword")}`,
     searchParams.get("from") && `${searchParams.get("from")} s/d ${searchParams.get("to") ?? "…"}`,

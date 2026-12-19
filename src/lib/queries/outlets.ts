@@ -7,6 +7,7 @@ export interface OutletSummaryFilters {
   from?: Date;
   to?: Date;
   itemId?: number;
+  itemIds?: number[];
   employeeId?: number;
   subtotalMin?: number;
   subtotalMax?: number;
@@ -26,6 +27,38 @@ export interface OutletSummaryFilters {
   itemKeyword?: string;
 }
 
+/** Parses a comma-separated list of positive integer item IDs, capped at 200. */
+export function parseItemIdsParam(raw: unknown): number[] | undefined {
+  if (typeof raw !== "string" || !raw.trim()) return undefined;
+  const ids = [
+    ...new Set(
+      raw
+        .split(",")
+        .map((s) => Number(s.trim()))
+        .filter((n) => Number.isInteger(n) && n > 0),
+    ),
+  ].slice(0, 200);
+  return ids.length > 0 ? ids : undefined;
+}
+
+function applySaleFilters(where: Prisma.SaleWhereInput, filters: OutletSummaryFilters) {
+  if (filters.from || filters.to) {
+    where.tanggal = {
+      ...(filters.from ? { gte: filters.from } : {}),
+      ...(filters.to ? { lte: filters.to } : {}),
+    };
+  }
+  const resolvedItemIds = filters.itemIds?.length
+    ? filters.itemIds
+    : filters.itemId
+      ? [filters.itemId]
+      : undefined;
+  if (resolvedItemIds?.length) {
+    where.itemId = resolvedItemIds.length === 1 ? resolvedItemIds[0] : { in: resolvedItemIds };
+  }
+  if (filters.employeeId) where.employeeId = filters.employeeId;
+}
+
 export async function getOutletSummary(filters: OutletSummaryFilters = {}) {
   // Not EXCLUDE_HIDDEN_ITEMS's shared object here — itemGroup/brand/keyword
   // need to extend the same `item` clause, and that constant is a shared
@@ -40,14 +73,7 @@ export async function getOutletSummary(filters: OutletSummaryFilters = {}) {
     },
   };
 
-  if (filters.from || filters.to) {
-    where.tanggal = {
-      ...(filters.from ? { gte: filters.from } : {}),
-      ...(filters.to ? { lte: filters.to } : {}),
-    };
-  }
-  if (filters.itemId) where.itemId = filters.itemId;
-  if (filters.employeeId) where.employeeId = filters.employeeId;
+  applySaleFilters(where, filters);
 
   const [sums, outlets] = await Promise.all([
     prisma.sale.groupBy({
@@ -129,14 +155,7 @@ export async function getOutletDetail(outletId: number, filters: OutletSummaryFi
       ...buildItemKeywordWhere(filters.itemKeyword),
     },
   };
-  if (filters.from || filters.to) {
-    saleWhere.tanggal = {
-      ...(filters.from ? { gte: filters.from } : {}),
-      ...(filters.to ? { lte: filters.to } : {}),
-    };
-  }
-  if (filters.itemId) saleWhere.itemId = filters.itemId;
-  if (filters.employeeId) saleWhere.employeeId = filters.employeeId;
+  applySaleFilters(saleWhere, filters);
   const [totals, byItem, byDate, byItemEmployee] = await Promise.all([
     prisma.sale.aggregate({
       where: saleWhere,

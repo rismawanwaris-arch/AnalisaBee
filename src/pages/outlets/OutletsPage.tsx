@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { formatNumber, formatRupiah } from "@/lib/format";
 import { SortableTable, type Column } from "@/components/SortableTable";
-import { ItemPicker, type ItemOption } from "@/components/ItemPicker";
+import type { ItemOption } from "@/components/ItemPicker";
+import { MultiItemPicker } from "@/components/MultiItemPicker";
 import { todayStr, currentMonthRange } from "@/lib/dateDefaults";
 import { usePeriod } from "@/context/PeriodContext";
 
@@ -97,7 +98,7 @@ export function OutletsPage() {
     }
   }, [periodLoaded, currentPeriod.from, currentPeriod.to]);
   const [outletSearch, setOutletSearch] = useState("");
-  const [selectedItem, setSelectedItem] = useState<ItemOption | null>(null);
+  const [selectedItems, setSelectedItems] = useState<ItemOption[]>([]);
   const [employeeId, setEmployeeId] = useState("");
   const [subtotalMin, setSubtotalMin] = useState("");
   const [subtotalMax, setSubtotalMax] = useState("");
@@ -138,7 +139,9 @@ export function OutletsPage() {
     if (from) params.set("from", from);
     if (to) params.set("to", to);
     if (!from && !to) params.set("all", "1");
-    if (selectedItem) params.set("itemId", String(selectedItem.id));
+    if (selectedItems.length > 0) {
+      params.set("itemIds", selectedItems.map((i) => i.id).join(","));
+    }
     if (employeeId) params.set("employeeId", employeeId);
     if (subtotalMin) params.set("subtotalMin", subtotalMin);
     if (subtotalMax) params.set("subtotalMax", subtotalMax);
@@ -158,7 +161,7 @@ export function OutletsPage() {
       });
 
     return () => ctrl.abort();
-  }, [from, to, selectedItem, employeeId, subtotalMin, subtotalMax, itemGroup, brand]);
+  }, [from, to, selectedItems, employeeId, subtotalMin, subtotalMax, itemGroup, brand]);
 
   const SHORTCUTS = useMemo(() => [
     { label: "Hari Ini", from: todayStr(), to: todayStr() },
@@ -176,7 +179,7 @@ export function OutletsPage() {
     setFrom(currentPeriod.from);
     setTo(currentPeriod.to);
     setOutletSearch("");
-    setSelectedItem(null);
+    setSelectedItems([]);
     setEmployeeId("");
     setSubtotalMin("");
     setSubtotalMax("");
@@ -193,19 +196,19 @@ export function OutletsPage() {
     const p = new URLSearchParams();
     if (from) p.set("from", from);
     if (to) p.set("to", to);
-    if (selectedItem) {
-      p.set("itemId", String(selectedItem.id));
-      p.set("itemName", selectedItem.name);
+    if (selectedItems.length > 0) {
+      p.set("itemIds", selectedItems.map((i) => i.id).join(","));
+      p.set("itemNames", selectedItems.map((i) => i.name).join(", "));
     }
     if (employeeId) p.set("employeeId", employeeId);
     if (itemGroup) p.set("itemGroup", itemGroup);
     if (brand) p.set("itemKeyword", brand);
     const s = p.toString();
     return s ? `?${s}` : "";
-  }, [from, to, selectedItem, employeeId, itemGroup, brand]);
+  }, [from, to, selectedItems, employeeId, itemGroup, brand]);
   const columns = useMemo(() => makeColumns(detailQs), [detailQs]);
 
-  const hasFilter = outletSearch || selectedItem || employeeId || subtotalMin || subtotalMax
+  const hasFilter = outletSearch || selectedItems.length > 0 || employeeId || subtotalMin || subtotalMax
     || itemGroup || brandInput || from !== currentPeriod.from || to !== currentPeriod.to;
 
   return (
@@ -282,14 +285,14 @@ export function OutletsPage() {
             />
           </div>
 
-          {/* Item picker */}
+          {/* Item multi-picker */}
           <div className="flex flex-col gap-1 min-w-0 flex-1" style={{ minWidth: "200px", maxWidth: "300px" }}>
             <label htmlFor="outlets-item-filter" className="text-[10px] font-semibold uppercase tracking-wider text-muted">Filter Item</label>
-            <ItemPicker
+            <MultiItemPicker
               inputId="outlets-item-filter"
-              selected={selectedItem}
-              onSelect={setSelectedItem}
-              placeholder="Ketik nama atau kode item..."
+              selected={selectedItems}
+              onChange={setSelectedItems}
+              placeholder="Pilih atau cari item..."
             />
           </div>
 
@@ -372,14 +375,45 @@ export function OutletsPage() {
             />
           </div>
         </div>
+
+        {/* Selected items chip bar */}
+        {selectedItems.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-border/50">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted mr-1">
+              Item terpilih ({selectedItems.length}):
+            </span>
+            {selectedItems.map((item) => (
+              <span
+                key={item.id}
+                className="inline-flex items-center gap-1 rounded-md border border-accent/25 bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-foreground"
+              >
+                <span className="truncate max-w-52" title={`${item.name} (${item.code})`}>
+                  {item.name}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedItems((prev) => prev.filter((i) => i.id !== item.id))}
+                  aria-label={`Hapus ${item.name}`}
+                  className="text-muted hover:text-rose-500 transition-colors ml-0.5"
+                >
+                  ✕
+                </button>
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Active filter summary */}
-      {(selectedItem || employeeId || itemGroup || brandInput || from || to) && (
+      {(selectedItems.length > 0 || employeeId || itemGroup || brandInput || from || to) && (
         <p className="text-[11px] text-muted px-0.5">
           Menampilkan {formatNumber(filtered.length)} outlet
           {from && to ? ` · ${from} s/d ${to}` : from ? ` · dari ${from}` : to ? ` · s/d ${to}` : ""}
-          {selectedItem ? ` · item: ${selectedItem.name}` : ""}
+          {selectedItems.length === 1
+            ? ` · item: ${selectedItems[0].name}`
+            : selectedItems.length > 1
+              ? ` · ${selectedItems.length} item: ${selectedItems.map((i) => i.name).join(", ")}`
+              : ""}
           {itemGroup ? ` · kategori: ${itemGroup}` : ""}
           {brandInput ? ` · merk/kata kunci: ${brandInput}` : ""}
           {employeeId ? ` · karyawan: ${employees.find((e) => String(e.id) === employeeId)?.name ?? ""}` : ""}
