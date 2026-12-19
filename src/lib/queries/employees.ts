@@ -7,6 +7,7 @@ export interface EmployeeSummaryFilters {
   from?: Date;
   to?: Date;
   itemId?: number;
+  itemIds?: number[];
   outletId?: number;
   employeeId?: number;
   subtotalMin?: number;
@@ -14,6 +15,25 @@ export interface EmployeeSummaryFilters {
   itemGroup?: string;
   brand?: string;
   itemKeyword?: string;
+}
+
+function applySaleFilters(where: Prisma.SaleWhereInput, filters: EmployeeSummaryFilters) {
+  if (filters.from || filters.to) {
+    where.tanggal = {
+      ...(filters.from ? { gte: filters.from } : {}),
+      ...(filters.to ? { lte: filters.to } : {}),
+    };
+  }
+  const resolvedItemIds =
+    filters.itemIds && filters.itemIds.length > 0
+      ? filters.itemIds
+      : filters.itemId
+        ? [filters.itemId]
+        : undefined;
+  if (resolvedItemIds) {
+    where.itemId = resolvedItemIds.length === 1 ? resolvedItemIds[0] : { in: resolvedItemIds };
+  }
+  if (filters.outletId) where.outletId = filters.outletId;
 }
 
 export async function getEmployeeSummary(filters: EmployeeSummaryFilters = {}) {
@@ -28,14 +48,7 @@ export async function getEmployeeSummary(filters: EmployeeSummaryFilters = {}) {
     },
   };
 
-  if (filters.from || filters.to) {
-    where.tanggal = {
-      ...(filters.from ? { gte: filters.from } : {}),
-      ...(filters.to ? { lte: filters.to } : {}),
-    };
-  }
-  if (filters.itemId) where.itemId = filters.itemId;
-  if (filters.outletId) where.outletId = filters.outletId;
+  applySaleFilters(where, filters);
   if (filters.employeeId) where.employeeId = filters.employeeId;
 
   const [sums, employees] = await Promise.all([
@@ -115,14 +128,7 @@ export async function getEmployeeDetail(employeeId: number, filters: EmployeeSum
     },
   };
 
-  if (filters.from || filters.to) {
-    saleWhere.tanggal = {
-      ...(filters.from ? { gte: filters.from } : {}),
-      ...(filters.to ? { lte: filters.to } : {}),
-    };
-  }
-  if (filters.itemId) saleWhere.itemId = filters.itemId;
-  if (filters.outletId) saleWhere.outletId = filters.outletId;
+  applySaleFilters(saleWhere, filters);
 
   const [totals, byItem, byOutlet, byDate, byItemOutlet] = await Promise.all([
     prisma.sale.aggregate({

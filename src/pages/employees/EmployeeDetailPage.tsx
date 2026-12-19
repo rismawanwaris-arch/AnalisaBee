@@ -27,7 +27,7 @@ export function EmployeeDetailPage() {
   // Filters carried over from the Performa Pegawai list (period, item, brand keyword, category, outlet)
   const apiQuery = useMemo(() => {
     const p = new URLSearchParams();
-    for (const k of ["from", "to", "itemId", "outletId", "itemGroup", "itemKeyword"]) {
+    for (const k of ["from", "to", "itemId", "itemIds", "outletId", "itemGroup", "itemKeyword"]) {
       const v = searchParams.get(k);
       if (v) p.set(k, v);
     }
@@ -35,8 +35,10 @@ export function EmployeeDetailPage() {
     return s ? `?${s}` : "";
   }, [searchParams]);
 
+  const itemFilterLabel = searchParams.get("itemNames") || searchParams.get("itemName");
+
   const filterLabels = [
-    searchParams.get("itemName") && `item: ${searchParams.get("itemName")}`,
+    itemFilterLabel && `item: ${itemFilterLabel}`,
     searchParams.get("itemGroup") && `kategori: ${searchParams.get("itemGroup")}`,
     searchParams.get("itemKeyword") && `merk/kata kunci: ${searchParams.get("itemKeyword")}`,
     searchParams.get("from") && `${searchParams.get("from")} s/d ${searchParams.get("to") ?? "…"}`,

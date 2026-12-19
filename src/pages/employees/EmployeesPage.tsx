@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { formatNumber, formatRupiah } from "@/lib/format";
 import { SortableTable, type Column } from "@/components/SortableTable";
-import { ItemPicker, type ItemOption } from "@/components/ItemPicker";
+import { MultiItemPicker } from "@/components/MultiItemPicker";
+import type { ItemOption } from "@/components/ItemPicker";
 import { EmployeeSoldItemsModal } from "@/components/EmployeeSoldItemsModal";
 import { todayStr, currentMonthRange } from "@/lib/dateDefaults";
 import { usePeriod } from "@/context/PeriodContext";
@@ -108,7 +109,7 @@ export function EmployeesPage() {
   }, [periodLoaded, currentPeriod.from, currentPeriod.to]);
 
   const [employeeSearch, setEmployeeSearch] = useState("");
-  const [selectedItem, setSelectedItem] = useState<ItemOption | null>(null);
+  const [selectedItems, setSelectedItems] = useState<ItemOption[]>([]);
   const [outletId, setOutletId] = useState("");
   const [subtotalMin, setSubtotalMin] = useState("");
   const [subtotalMax, setSubtotalMax] = useState("");
@@ -146,7 +147,7 @@ export function EmployeesPage() {
     if (from) params.set("from", from);
     if (to) params.set("to", to);
     if (!from && !to) params.set("all", "1");
-    if (selectedItem) params.set("itemId", String(selectedItem.id));
+    if (selectedItems.length > 0) params.set("itemIds", selectedItems.map((i) => i.id).join(","));
     if (outletId) params.set("outletId", outletId);
     if (subtotalMin) params.set("subtotalMin", subtotalMin);
     if (subtotalMax) params.set("subtotalMax", subtotalMax);
@@ -166,7 +167,7 @@ export function EmployeesPage() {
       });
 
     return () => ctrl.abort();
-  }, [from, to, selectedItem, outletId, subtotalMin, subtotalMax, itemGroup, brand]);
+  }, [from, to, selectedItems, outletId, subtotalMin, subtotalMax, itemGroup, brand]);
 
   const SHORTCUTS = useMemo(() => [
     { label: "Hari Ini", from: todayStr(), to: todayStr() },
@@ -184,7 +185,7 @@ export function EmployeesPage() {
     setFrom(currentPeriod.from);
     setTo(currentPeriod.to);
     setEmployeeSearch("");
-    setSelectedItem(null);
+    setSelectedItems([]);
     setOutletId("");
     setSubtotalMin("");
     setSubtotalMax("");
@@ -201,16 +202,16 @@ export function EmployeesPage() {
     const p = new URLSearchParams();
     if (from) p.set("from", from);
     if (to) p.set("to", to);
-    if (selectedItem) {
-      p.set("itemId", String(selectedItem.id));
-      p.set("itemName", selectedItem.name);
+    if (selectedItems.length > 0) {
+      p.set("itemIds", selectedItems.map((i) => i.id).join(","));
+      p.set("itemNames", selectedItems.map((i) => i.name).join(", "));
     }
     if (outletId) p.set("outletId", outletId);
     if (itemGroup) p.set("itemGroup", itemGroup);
     if (brand) p.set("itemKeyword", brand);
     const s = p.toString();
     return s ? `?${s}` : "";
-  }, [from, to, selectedItem, outletId, itemGroup, brand]);
+  }, [from, to, selectedItems, outletId, itemGroup, brand]);
 
   const columns = useMemo(
     () => makeColumns(detailQs, (e) => setSelectedEmployee({ id: e.id, name: e.name })),
@@ -220,7 +221,13 @@ export function EmployeesPage() {
   const activeFilterLabels = useMemo(() => {
     const labels: string[] = [];
     if (brand) labels.push(`Merk/Kata Kunci: ${brand}`);
-    if (selectedItem) labels.push(`Item: ${selectedItem.name}`);
+    if (selectedItems.length > 0) {
+      labels.push(
+        selectedItems.length === 1
+          ? `Item: ${selectedItems[0].name}`
+          : `${selectedItems.length} Item: ${selectedItems.map((i) => i.name).join(", ")}`
+      );
+    }
     if (itemGroup) labels.push(`Kategori: ${itemGroup}`);
     if (outletId) {
       const o = outlets.find((x) => String(x.id) === outletId);
@@ -230,9 +237,9 @@ export function EmployeesPage() {
       labels.push(`Periode: ${from || "…"} s/d ${to || "…"}`);
     }
     return labels;
-  }, [brand, selectedItem, itemGroup, outletId, outlets, from, to]);
+  }, [brand, selectedItems, itemGroup, outletId, outlets, from, to]);
 
-  const hasFilter = employeeSearch || selectedItem || outletId || subtotalMin || subtotalMax
+  const hasFilter = employeeSearch || selectedItems.length > 0 || outletId || subtotalMin || subtotalMax
     || itemGroup || brandInput || from !== currentPeriod.from || to !== currentPeriod.to;
 
   return (
@@ -309,14 +316,16 @@ export function EmployeesPage() {
             />
           </div>
 
-          {/* Item picker */}
-          <div className="flex flex-col gap-1 min-w-0 flex-1" style={{ minWidth: "200px", maxWidth: "300px" }}>
-            <label htmlFor="employees-item-filter" className="text-[10px] font-semibold uppercase tracking-wider text-muted">Filter Item</label>
-            <ItemPicker
+          {/* Item picker (multi-select) */}
+          <div className="flex flex-col gap-1 min-w-0 flex-1" style={{ minWidth: "220px", maxWidth: "320px" }}>
+            <label htmlFor="employees-item-filter" className="text-[10px] font-semibold uppercase tracking-wider text-muted">
+              Filter Item {selectedItems.length > 0 ? `(${selectedItems.length})` : ""}
+            </label>
+            <MultiItemPicker
               inputId="employees-item-filter"
-              selected={selectedItem}
-              onSelect={setSelectedItem}
-              placeholder="Ketik nama atau kode item..."
+              selected={selectedItems}
+              onChange={setSelectedItems}
+              placeholder="Cari & ceklis item..."
             />
           </div>
 
@@ -396,14 +405,46 @@ export function EmployeesPage() {
             />
           </div>
         </div>
+
+        {/* Selected item chips */}
+        {selectedItems.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-border/50">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted mr-1">
+              Item dipilih ({selectedItems.length}):
+            </span>
+            {selectedItems.map((item) => (
+              <span
+                key={item.id}
+                className="inline-flex items-center gap-1.5 rounded-md bg-accent/10 border border-accent/25 px-2 py-0.5 text-[11px] font-medium text-foreground"
+              >
+                <span className="truncate max-w-[200px]" title={item.name}>{item.name}</span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedItems((prev) => prev.filter((i) => i.id !== item.id))}
+                  className="text-muted hover:text-foreground leading-none font-bold"
+                  aria-label={`Hapus filter ${item.name}`}
+                >
+                  ×
+                </button>
+              </span>
+            ))}
+            <button
+              type="button"
+              onClick={() => setSelectedItems([])}
+              className="text-[10px] font-medium text-muted hover:text-foreground underline ml-1"
+            >
+              Hapus semua item
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Active filter summary */}
-      {(selectedItem || outletId || itemGroup || brandInput || from || to) && (
+      {(selectedItems.length > 0 || outletId || itemGroup || brandInput || from || to) && (
         <p className="text-[11px] text-muted px-0.5">
           Menampilkan {formatNumber(filtered.length)} pegawai
           {from && to ? ` · ${from} s/d ${to}` : from ? ` · dari ${from}` : to ? ` · s/d ${to}` : ""}
-          {selectedItem ? ` · item: ${selectedItem.name}` : ""}
+          {selectedItems.length > 0 ? ` · ${selectedItems.length} item: ${selectedItems.map((i) => i.name).join(", ")}` : ""}
           {itemGroup ? ` · kategori: ${itemGroup}` : ""}
           {brandInput ? ` · merk/kata kunci: ${brandInput}` : ""}
           {outletId ? ` · outlet: ${outlets.find((o) => String(o.id) === outletId)?.name ?? ""}` : ""}
