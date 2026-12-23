@@ -19,6 +19,9 @@ export function PointsLayout({ branch = "BANDUNG" }: PointsLayoutProps = {}) {
   const isAtensi =
     (branch === "BANDUNG" && pathname.startsWith("/points/atensi")) ||
     (branch === "CIMAHI" && pathname.startsWith("/cimahi/points/atensi"));
+  const isGabungan =
+    (branch === "BANDUNG" && pathname.startsWith("/points/gabungan")) ||
+    (branch === "CIMAHI" && pathname.startsWith("/cimahi/points/gabungan"));
 
   const TABS =
     branch === "BANDUNG"
@@ -28,6 +31,7 @@ export function PointsLayout({ branch = "BANDUNG" }: PointsLayoutProps = {}) {
           { href: "/points/petshop", label: "Petshop", exact: true },
           { href: "/points/sp", label: "SP/Voucher (di aktivasi)", exact: true },
           { href: "/points/atensi", label: "Poin Atensi", exact: true },
+          { href: "/points/gabungan", label: "Gabungan Poin", exact: true },
         ]
       : [
           { href: "/cimahi/points", label: "Aksesoris", exact: true },
@@ -35,6 +39,7 @@ export function PointsLayout({ branch = "BANDUNG" }: PointsLayoutProps = {}) {
           { href: "/cimahi/points/petshop", label: "Petshop", exact: true },
           { href: "/cimahi/points/sp", label: "SP/Voucher (di aktivasi)", exact: true },
           { href: "/cimahi/points/atensi", label: "Poin Atensi", exact: true },
+          { href: "/cimahi/points/gabungan", label: "Gabungan Poin", exact: true },
         ];
 
   const titleSuffix =
@@ -47,6 +52,8 @@ export function PointsLayout({ branch = "BANDUNG" }: PointsLayoutProps = {}) {
         ? " — SP/Voucher (di aktivasi) (Cimahi)"
         : isAtensi
         ? " — Poin Atensi (Cimahi)"
+        : isGabungan
+        ? " — Gabungan Poin Custom (Cimahi)"
         : " — Aksesoris (Cimahi)"
       : isTg
       ? " — Tempered Glass (Bandung)"
@@ -56,6 +63,8 @@ export function PointsLayout({ branch = "BANDUNG" }: PointsLayoutProps = {}) {
       ? " — SP/Voucher (di aktivasi) (Bandung)"
       : isAtensi
       ? " — Poin Atensi (Bandung)"
+      : isGabungan
+      ? " — Gabungan Poin Custom (Bandung)"
       : " — Aksesoris (Bandung)";
 
   const publicBoardHref =

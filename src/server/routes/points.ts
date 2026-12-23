@@ -30,8 +30,15 @@ import {
   type PointsCategory,
 } from "../../lib/queries/points";
 import { type FeatureKey } from "../../lib/features";
+import { hasFeature, resolveUserPermissions } from "../../lib/permissions";
+import {
+  CUSTOM_POINT_SOURCES,
+  getCustomCombinedLeaderboard,
+  parseCustomPointSources,
+  type CustomPointSource,
+} from "../../lib/queries/customPoints";
 import type { ReportCategory } from "@/generated/prisma/client";
-import { requireFeature, requireMaster, cacheBriefly, parseDateParam, logActivity, sendError } from "../middleware";
+import { requireAuth, requireFeature, requireMaster, cacheBriefly, parseDateParam, logActivity, sendError } from "../middleware";
 import { upload, validateExcelUpload } from "../uploads";
 import * as XLSX from "xlsx";
 import { parseExcelPointRows } from "../../lib/parsePointExcel";
@@ -99,6 +106,46 @@ pointsRouter.get("/api/points/leaderboard", requireFeature(pointsFeature), async
     return res.json(data);
   } catch (err: unknown) {
     return sendError(res, 500, err, "Gagal memuat papan poin.");
+  }
+});
+
+const SOURCE_FEATURE_MAP: Record<CustomPointSource, { bandung: FeatureKey; cimahi: FeatureKey }> = {
+  AKSESORIS: { bandung: "points", cimahi: "points_cimahi" },
+  TG: { bandung: "points_tg", cimahi: "points_cimahi_tg" },
+  PETSHOP: { bandung: "points_petshop", cimahi: "points_cimahi_petshop" },
+  SP_VOUCHER: { bandung: "points_sp", cimahi: "points_cimahi_sp" },
+  ATENSI: { bandung: "points_atensi", cimahi: "points_cimahi_atensi" },
+};
+
+pointsRouter.get("/api/points/custom", requireAuth, async (req, res) => {
+  try {
+    const perms = await resolveUserPermissions(req.session!);
+    const rawBranch = req.query.branch;
+    const branch: "BANDUNG" | "CIMAHI" | undefined =
+      rawBranch === "BANDUNG" || rawBranch === "CIMAHI" ? rawBranch : undefined;
+
+    const allowedSources = CUSTOM_POINT_SOURCES.filter((src) => {
+      const f = SOURCE_FEATURE_MAP[src];
+      if (branch === "BANDUNG") return hasFeature(perms, f.bandung);
+      if (branch === "CIMAHI") return hasFeature(perms, f.cimahi);
+      return hasFeature(perms, f.bandung) || hasFeature(perms, f.cimahi);
+    });
+
+    if (allowedSources.length === 0) {
+      return res.status(403).json({ error: "Anda tidak memiliki akses ke fitur poin." });
+    }
+
+    const requestedSources =
+      req.query.sources !== undefined
+        ? parseCustomPointSources(req.query.sources)
+        : allowedSources.filter((s) => s !== "PETSHOP");
+
+    const effectiveSources = requestedSources.filter((s) => allowedSources.includes(s));
+    const { from, to } = await resolvePointPeriod(req);
+    const data = await getCustomCombinedLeaderboard(from, to, effectiveSources, branch);
+    return res.json({ ...data, allowedSources });
+  } catch (err: unknown) {
+    return sendError(res, 500, err, "Gagal memuat gabungan poin.");
   }
 });
 

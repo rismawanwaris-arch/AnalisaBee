@@ -23,6 +23,7 @@ const JamOperasionalPage = lazy(() => import("./pages/target/JamOperasionalPage"
 const PointsLayout = lazy(() => import("./pages/points/PointsLayout").then((m) => ({ default: m.PointsLayout })));
 const PointsLeaderboardPage = lazy(() => import("./pages/points/PointsLeaderboardPage").then((m) => ({ default: m.PointsLeaderboardPage })));
 const AttentionPointsPage = lazy(() => import("./pages/points/AttentionPointsPage").then((m) => ({ default: m.AttentionPointsPage })));
+const CustomPointsPage = lazy(() => import("./pages/points/CustomPointsPage").then((m) => ({ default: m.CustomPointsPage })));
 const ItemsPage = lazy(() => import("./pages/items/ItemsPage").then((m) => ({ default: m.ItemsPage })));
 const ItemsByCategoryPage = lazy(() => import("./pages/items/ItemsByCategoryPage").then((m) => ({ default: m.ItemsByCategoryPage })));
 const OutletsPage = lazy(() => import("./pages/outlets/OutletsPage").then((m) => ({ default: m.OutletsPage })));
@@ -119,6 +120,7 @@ export function App() {
                   <Route path="petshop" element={<PointsLeaderboardPage category="PETSHOP" />} />
                   <Route path="sp" element={<PointsLeaderboardPage category="SP_VOUCHER" />} />
                   <Route path="atensi" element={<AttentionPointsPage branch="BANDUNG" />} />
+                  <Route path="gabungan" element={<CustomPointsPage branch="BANDUNG" />} />
                   <Route path="pengaturan" element={<Navigate to="/settings?tab=points" replace />} />
                 </Route>
 
@@ -148,6 +150,7 @@ export function App() {
                   <Route path="petshop" element={<PointsLeaderboardPage branch="CIMAHI" category="PETSHOP" />} />
                   <Route path="sp" element={<PointsLeaderboardPage branch="CIMAHI" category="SP_VOUCHER" />} />
                   <Route path="atensi" element={<AttentionPointsPage branch="CIMAHI" />} />
+                  <Route path="gabungan" element={<CustomPointsPage branch="CIMAHI" />} />
                   <Route path="pengaturan" element={<Navigate to="/settings?tab=points" replace />} />
                 </Route>
 

@@ -74,6 +74,13 @@ export const SIDEBAR_MENU_GROUPS: SidebarMenuGroup[] = [
         description: "Input & papan poin program atensi karyawan",
       },
       {
+        href: "/points/gabungan",
+        label: "Gabungan Poin",
+        group: "Cabang Bandung",
+        feature: "points",
+        description: "Custom & gabungkan beberapa jenis poin dalam satu tabel",
+      },
+      {
         href: "/papan-poin",
         label: "Papan Poin (TV)",
         group: "Cabang Bandung",
@@ -135,6 +142,13 @@ export const SIDEBAR_MENU_GROUPS: SidebarMenuGroup[] = [
         group: "Cabang Cimahi",
         feature: "points_cimahi_atensi",
         description: "Input & papan poin program atensi karyawan Cimahi",
+      },
+      {
+        href: "/cimahi/points/gabungan",
+        label: "Gabungan Poin",
+        group: "Cabang Cimahi",
+        feature: "points_cimahi",
+        description: "Custom & gabungkan beberapa jenis poin Cimahi dalam satu tabel",
       },
       {
         href: "/papan-poin/cimahi",
