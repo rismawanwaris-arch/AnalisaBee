@@ -198,6 +198,8 @@ export async function getDashboardSummary(filters: DashboardFilters = {}) {
     byDate,
     topItemsRaw,
     topOutletsRaw,
+    topServerRaw,
+    topTartunRaw,
     outletCount,
     itemCount,
     employeeIds,
@@ -231,6 +233,20 @@ export async function getDashboardSummary(filters: DashboardFilters = {}) {
         where,
         _sum: { qty: true, subtotal: true },
         orderBy: { _sum: { subtotal: "desc" } },
+        take: 10,
+      }),
+      prisma.serverDaily.groupBy({
+        by: ["outletId"],
+        where: dailyMetricWhere,
+        _sum: { sales: true, trx: true },
+        orderBy: { _sum: { sales: "desc" } },
+        take: 10,
+      }),
+      prisma.tartunDaily.groupBy({
+        by: ["outletId"],
+        where: dailyMetricWhere,
+        _sum: { sales: true, trx: true },
+        orderBy: { _sum: { sales: "desc" } },
         take: 10,
       }),
       prisma.outlet.count({ where: branch ? { branch } : undefined }),
@@ -285,9 +301,17 @@ export async function getDashboardSummary(filters: DashboardFilters = {}) {
         })
       : [];
 
+  const allOutletIds = Array.from(
+    new Set([
+      ...topOutletsRaw.map((o) => o.outletId),
+      ...topServerRaw.map((s) => s.outletId),
+      ...topTartunRaw.map((t) => t.outletId),
+    ])
+  );
+
   const [items, outlets] = await Promise.all([
     prisma.item.findMany({ where: { id: { in: topItemsRaw.map((i) => i.itemId) } } }),
-    prisma.outlet.findMany({ where: { id: { in: topOutletsRaw.map((o) => o.outletId) } } }),
+    prisma.outlet.findMany({ where: { id: { in: allOutletIds } } }),
   ]);
   const itemById = new Map(items.map((i) => [i.id, i]));
   const outletById = new Map(outlets.map((o) => [o.id, o]));
@@ -406,6 +430,18 @@ export async function getDashboardSummary(filters: DashboardFilters = {}) {
       name: outletById.get(g.outletId)?.name ?? "Tidak diketahui",
       qty: g._sum.qty ?? 0,
       subtotal: Number(g._sum.subtotal ?? 0),
+    })),
+    topServer: topServerRaw.map((g) => ({
+      outletId: g.outletId,
+      name: outletById.get(g.outletId)?.name ?? "Tidak diketahui",
+      trx: g._sum.trx ?? 0,
+      sales: Number(g._sum.sales ?? 0),
+    })),
+    topTartun: topTartunRaw.map((g) => ({
+      outletId: g.outletId,
+      name: outletById.get(g.outletId)?.name ?? "Tidak diketahui",
+      trx: g._sum.trx ?? 0,
+      sales: Number(g._sum.sales ?? 0),
     })),
     latestImport: latestImport
       ? {

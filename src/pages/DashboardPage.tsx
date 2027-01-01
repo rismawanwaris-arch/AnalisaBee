@@ -31,6 +31,8 @@ interface DashboardData {
   trend7Days?: { tanggal: string; qty: number; subtotal: number; labaRugi: number; laporanHarianTotal: number }[];
   topItems: { itemId: number; code: string; name: string; qty: number; subtotal: number }[];
   topOutlets: { outletId: number; name: string; qty: number; subtotal: number }[];
+  topServer: { outletId: number; name: string; trx: number; sales: number }[];
+  topTartun: { outletId: number; name: string; trx: number; sales: number }[];
   latestImport: { filename: string; uploadedAt: string; status: string } | null;
   labaTargetPerDay: number | null;
   laporanTargetPerDay: number | null;
@@ -406,6 +408,30 @@ export function DashboardPage({ branch = "BANDUNG" }: DashboardPageProps) {
                 label: outlet.name,
                 qty: outlet.qty,
                 subtotal: outlet.subtotal,
+              }))}
+            />
+            <Leaderboard
+              title="Top 10 Server Terbaik"
+              unit="trx"
+              delayMs={500}
+              rows={(data.topServer ?? []).map((row) => ({
+                id: row.outletId,
+                href: `/outlets/${row.outletId}`,
+                label: row.name,
+                qty: row.trx,
+                subtotal: row.sales,
+              }))}
+            />
+            <Leaderboard
+              title="Top 10 Tartun Terbaik"
+              unit="trx"
+              delayMs={580}
+              rows={(data.topTartun ?? []).map((row) => ({
+                id: row.outletId,
+                href: `/outlets/${row.outletId}`,
+                label: row.name,
+                qty: row.trx,
+                subtotal: row.sales,
               }))}
             />
           </div>

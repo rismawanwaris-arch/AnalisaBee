@@ -12,10 +12,12 @@ export interface LeaderboardRow {
 export function Leaderboard({
   title,
   rows,
+  unit = "pcs",
   delayMs = 0,
 }: {
   title: string;
   rows: LeaderboardRow[];
+  unit?: string;
   delayMs?: number;
 }) {
   const max = Math.max(1, ...rows.map((r) => r.subtotal));
@@ -68,7 +70,7 @@ export function Leaderboard({
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0 tabular-nums text-xs">
-                    <span className="text-[11px] text-muted">{formatNumber(r.qty)} pcs</span>
+                    <span className="text-[11px] text-muted">{formatNumber(r.qty)} {unit}</span>
                     <span className="font-semibold text-foreground">{formatRupiah(r.subtotal)}</span>
                   </div>
                 </div>
