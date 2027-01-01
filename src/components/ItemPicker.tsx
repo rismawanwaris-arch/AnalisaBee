@@ -90,7 +90,7 @@ export function ItemPicker({ selected, onSelect, placeholder, inputId }: ItemPic
       </div>
 
       {open && options.length > 0 && (
-        <ul className="absolute z-40 mt-1.5 w-full min-w-72 rounded-[18px] liquid-glass-popover max-h-64 overflow-y-auto py-1.5 divide-y divide-border/40">
+        <ul className="absolute z-40 mt-1.5 w-full min-w-[300px] sm:w-[420px] max-w-[calc(100vw-2rem)] rounded-[18px] liquid-glass-popover max-h-64 overflow-y-auto py-1.5 divide-y divide-border/40">
           {options.map((opt) => (
             <li key={opt.id}>
               <button
@@ -100,10 +100,10 @@ export function ItemPicker({ selected, onSelect, placeholder, inputId }: ItemPic
                   setQuery(`${opt.name} (${opt.code})`);
                   setOpen(false);
                 }}
-                className="w-full text-left px-3.5 py-2 text-xs hover:bg-surface-hover flex items-center justify-between gap-2 transition-colors"
+                className="w-full text-left px-3.5 py-2 text-xs hover:bg-surface-hover flex items-start justify-between gap-2 transition-colors"
               >
-                <span className="truncate font-medium text-foreground">{opt.name}</span>
-                <span className="flex items-center gap-1 shrink-0">
+                <span className="font-medium text-foreground flex-1 min-w-0 whitespace-normal break-words leading-snug">{opt.name}</span>
+                <span className="flex items-center gap-1 shrink-0 pt-0.5">
                   <span className="text-[10px] font-medium text-muted/80 bg-surface-subtle px-1.5 py-0.5 rounded border border-border/40">
                     {BRANCH_LABEL[opt.branch]}
                   </span>

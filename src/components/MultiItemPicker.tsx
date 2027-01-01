@@ -171,7 +171,7 @@ export function MultiItemPicker({ selected, onChange, placeholder, inputId }: Mu
       </div>
 
       {open && (
-        <div className="absolute z-40 mt-1.5 w-full min-w-80 rounded-[18px] liquid-glass-popover overflow-hidden">
+        <div className="absolute z-40 mt-1.5 w-full min-w-[300px] sm:w-[440px] max-w-[calc(100vw-2rem)] rounded-[18px] liquid-glass-popover overflow-hidden">
           <div className="p-2.5 border-b border-border/60 space-y-1.5 bg-surface-subtle/40">
             <input
               ref={searchInputRef}
@@ -230,7 +230,7 @@ export function MultiItemPicker({ selected, onChange, placeholder, inputId }: Mu
                     <button
                       type="button"
                       onClick={() => toggleItem(opt)}
-                      className={`w-full min-h-[36px] text-left px-3 py-1.5 text-xs hover:bg-surface-hover flex items-center gap-2.5 transition-colors ${
+                      className={`w-full min-h-[38px] text-left px-3 py-2 text-xs hover:bg-surface-hover flex items-start gap-2.5 transition-colors ${
                         checked ? "bg-accent/5" : ""
                       }`}
                     >
@@ -239,12 +239,12 @@ export function MultiItemPicker({ selected, onChange, placeholder, inputId }: Mu
                         checked={checked}
                         readOnly
                         tabIndex={-1}
-                        className="h-3.5 w-3.5 rounded border-border accent-accent shrink-0 pointer-events-none"
+                        className="mt-0.5 h-3.5 w-3.5 rounded border-border accent-accent shrink-0 pointer-events-none"
                       />
-                      <span className="truncate font-medium text-foreground flex-1" title={opt.name}>
+                      <span className="font-medium text-foreground flex-1 min-w-0 whitespace-normal break-words leading-snug">
                         {opt.name}
                       </span>
-                      <span className="flex items-center gap-1 shrink-0">
+                      <span className="flex items-center gap-1 shrink-0 pt-0.5">
                         <span className="text-[10px] font-medium text-muted/80 bg-surface-subtle px-1.5 py-0.5 rounded border border-border/40">
                           {BRANCH_LABEL[opt.branch]}
                         </span>
