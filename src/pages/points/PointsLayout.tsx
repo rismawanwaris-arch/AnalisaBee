@@ -90,26 +90,26 @@ export function PointsLayout({ branch = "BANDUNG" }: PointsLayoutProps = {}) {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-2 border-b border-border/60">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-2 border-b border-border/60">
         <div>
-          <h1 className="text-lg font-bold tracking-tight text-foreground">
+          <h1 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
             Poin &amp; Insentif Penjualan{titleSuffix}
           </h1>
           <p className="text-xs text-muted mt-0.5">
             Akumulasi poin produk terjual per pegawai untuk penilaian performa dan insentif.
           </p>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <nav className="inline-flex items-center gap-1 p-1 rounded-xl bg-surface-subtle border border-border/80 shadow-2xs">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <nav className="inline-flex flex-wrap items-center gap-1 p-1 rounded-[22px] sm:rounded-full liquid-glass-pill">
             {TABS.map((tab) => {
               const active = tab.exact ? pathname === tab.href : pathname.startsWith(tab.href);
               return (
                 <Link
                   key={tab.href}
                   to={tab.href}
-                  className={`px-3 py-1.5 text-xs rounded-lg transition-all ${
+                  className={`px-3 py-1.5 text-xs rounded-full whitespace-nowrap transition-all ${
                     active
-                      ? "bg-surface text-foreground font-semibold shadow-xs border border-border/60"
+                      ? "bg-accent/15 text-accent font-semibold shadow-2xs"
                       : "text-muted hover:text-foreground font-medium"
                   }`}
                 >
@@ -121,7 +121,7 @@ export function PointsLayout({ branch = "BANDUNG" }: PointsLayoutProps = {}) {
           {isSp && (
             <Link
               to="/import#sp-points"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent hover:bg-accent/20 transition-all shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-full border border-accent/35 bg-accent/14 px-3.5 py-1.5 text-xs font-semibold text-accent hover:bg-accent/20 transition-all"
               title="Import Poin SP dari Excel"
             >
               + Import Poin SP
@@ -131,11 +131,11 @@ export function PointsLayout({ branch = "BANDUNG" }: PointsLayoutProps = {}) {
             href={publicBoardHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-surface px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-surface-hover transition-all shadow-2xs"
+            className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill px-3.5 py-1.5 text-xs font-semibold text-foreground hover:bg-surface-hover transition-all"
             title="Buka papan poin publik (tanpa login) di tab baru"
           >
             Papan Poin
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
               <path d="M7 17L17 7M7 7h10v10" />
             </svg>
           </a>

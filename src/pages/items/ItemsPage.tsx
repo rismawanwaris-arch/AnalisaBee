@@ -183,7 +183,7 @@ export function ItemsPage() {
         </p>
       </div>
 
-      <div ref={boxRef} className="relative max-w-xl">
+      <div ref={boxRef} className="relative z-20 max-w-xl">
         <div className="relative">
           <input
             type="text"
@@ -194,13 +194,13 @@ export function ItemsPage() {
             }}
             onFocus={() => setShowOptions(true)}
             placeholder="Cari berdasarkan nama atau kode item/SKU..."
-            className="w-full rounded-xl border border-border/80 bg-surface px-4 py-2.5 text-xs text-foreground placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent shadow-xs transition-all"
+            className="w-full rounded-full glass-surface-card px-4 py-2.5 text-xs text-foreground placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-foreground text-xs"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-foreground text-xs"
             >
               ✕
             </button>
@@ -208,7 +208,7 @@ export function ItemsPage() {
         </div>
 
         {showOptions && options.length > 0 && (
-          <ul className="absolute z-30 mt-1.5 w-full rounded-xl border border-border/80 bg-surface/95 backdrop-blur-md shadow-xl max-h-72 overflow-y-auto divide-y divide-border/40 py-1">
+          <ul className="absolute z-40 mt-1.5 w-full rounded-[20px] liquid-glass-popover max-h-72 overflow-y-auto divide-y divide-border/40 py-1.5">
             {options.map((opt) => (
               <li key={opt.id}>
                 <button
@@ -241,7 +241,7 @@ export function ItemsPage() {
 
       {detail && (
         <div className="space-y-5">
-          <div className="rounded-xl border border-border/80 bg-surface p-4 shadow-xs flex flex-wrap items-center justify-between gap-4">
+          <div className="rounded-[22px] glass-surface-card p-4 flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-accent" />
@@ -301,7 +301,7 @@ export function ItemsPage() {
               <button
                 type="button"
                 onClick={() => setAppliedRange({ from, to })}
-                className="inline-flex items-center gap-1 rounded-lg bg-accent text-accent-foreground px-3.5 py-1 text-xs font-semibold hover:bg-accent-hover transition-all shadow-xs"
+                className="inline-flex items-center gap-1 rounded-full btn-liquid-primary px-4 py-1 text-xs font-semibold transition-all"
               >
                 Terapkan
               </button>
@@ -316,8 +316,8 @@ export function ItemsPage() {
           </div>
 
           {detail.byOutlet.length > 0 && (
-            <div className="rounded-xl border border-border/80 bg-surface p-5 shadow-xs">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-foreground mb-3">
+            <div className="rounded-[22px] glass-surface-card p-5">
+              <h3 className="text-xs font-semibold tracking-[-0.01em] text-foreground mb-3">
                 Sebaran Kuantitas Terjual per Outlet
               </h3>
               <ResponsiveContainer width="100%" height={Math.max(220, detail.byOutlet.length * 30)}>
@@ -340,11 +340,13 @@ export function ItemsPage() {
                   <Tooltip
                     formatter={(v) => [`${formatNumber(Number(v))} pcs`, "Kuantitas"]}
                     contentStyle={{
-                      background: "var(--surface)",
+                      background: "var(--surface-overlay)",
+                      backdropFilter: "blur(18px)",
                       border: "1px solid var(--border)",
-                      borderRadius: 12,
+                      borderRadius: 16,
                       fontSize: 12,
-                      boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+                      color: "var(--foreground)",
+                      boxShadow: "var(--shadow-glass)",
                     }}
                   />
                   <Bar dataKey="qty" fill="var(--accent)" radius={[0, 6, 6, 0]} />
@@ -371,9 +373,9 @@ export function ItemsPage() {
                 </svg>
               </button>
             </div>
-            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
-              <table className="w-full text-sm">
-                <thead className="bg-background text-muted text-left">
+            <div className="overflow-x-auto rounded-[20px] glass-surface-table">
+              <table className="w-full text-xs">
+                <thead className="bg-surface-subtle/70 text-muted text-left border-b border-border/80">
                   <tr>
                     <th className="px-4 py-2 font-medium">Outlet</th>
                     <th className="px-4 py-2 font-medium">Tanggal</th>

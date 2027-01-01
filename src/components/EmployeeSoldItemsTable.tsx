@@ -97,7 +97,7 @@ export function EmployeeSoldItemsTable({ items, maxHeight = "max-h-[60vh]" }: Em
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari nama barang atau kode..."
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-surface-subtle/50 border border-border/80 rounded-lg text-foreground placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-accent"
+            className="w-full pl-9 pr-3.5 py-1.5 text-xs bg-surface-subtle/75 border border-border/80 rounded-full text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all"
           />
         </div>
         <div className="text-[11px] text-muted">
@@ -106,9 +106,9 @@ export function EmployeeSoldItemsTable({ items, maxHeight = "max-h-[60vh]" }: Em
         </div>
       </div>
 
-      <div className={`overflow-x-auto rounded-xl border border-border/80 bg-surface shadow-xs ${maxHeight}`}>
+      <div className={`overflow-x-auto rounded-[20px] glass-surface-table ${maxHeight}`}>
         <table className="w-full text-xs">
-          <thead className="bg-surface-subtle/70 text-muted text-left border-b border-border/80 sticky top-0 z-10 backdrop-blur-xs">
+          <thead className="bg-surface-sticky text-muted text-left border-b border-border/80 sticky top-0 z-10 backdrop-blur-md">
             <tr>
               <th className="px-3 py-2.5 font-semibold text-[11px] uppercase w-10 text-center">No</th>
               <th
@@ -188,7 +188,7 @@ export function EmployeeSoldItemsTable({ items, maxHeight = "max-h-[60vh]" }: Em
             )}
           </tbody>
           {sorted.length > 0 && (
-            <tfoot className="bg-surface-subtle/80 font-semibold border-t-2 border-border/80 text-foreground sticky bottom-0">
+            <tfoot className="bg-surface-sticky font-semibold border-t-2 border-border/80 text-foreground sticky bottom-0 backdrop-blur-md">
               <tr>
                 <td colSpan={5} className="px-4 py-2.5 text-[11px] uppercase tracking-wider text-muted">
                   Total Terfilter ({formatNumber(sorted.length)} barang)

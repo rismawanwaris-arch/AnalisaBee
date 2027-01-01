@@ -40,9 +40,9 @@ export function TartunServerImport() {
   }, [loadHistory]);
 
   return (
-    <div className="rounded-xl border border-border/80 bg-surface p-5 space-y-5 shadow-xs">
+    <div className="rounded-[22px] glass-surface-card p-5 space-y-5">
       <div>
-        <h2 className="text-base font-bold text-foreground">
+        <h2 className="text-base font-semibold tracking-[-0.02em] text-foreground">
           Data Tambahan: Tarik Tunai &amp; Server/Voucher
         </h2>
         <p className="text-xs text-muted mt-1 leading-relaxed">
@@ -141,7 +141,7 @@ function DailyHistoryTable({
           Belum ada data yang diimport.
         </div>
       ) : (
-        <div className="rounded-xl border border-border/80 overflow-hidden shadow-xs">
+        <div className="rounded-xl border border-border/80 overflow-x-auto shadow-xs">
           <table className="w-full text-xs">
             <thead className="bg-surface-subtle/70 text-muted border-b border-border/80">
               <tr>
@@ -358,18 +358,18 @@ function ServerCard({ date, onImported }: { date: string; onImported: () => void
         <p className="text-[11px] text-muted mt-0.5">Tempel teks tab-separated, atau unggah file.</p>
       </div>
 
-      <div className="flex gap-1">
+      <div className="inline-flex rounded-full liquid-glass-pill p-0.5 gap-1">
         <button
           type="button"
           onClick={() => setMode("paste")}
-          className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors ${mode === "paste" ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-hover"}`}
+          className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors ${mode === "paste" ? "btn-liquid-primary" : "text-muted hover:text-foreground"}`}
         >
           Tempel Teks
         </button>
         <button
           type="button"
           onClick={() => setMode("file")}
-          className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors ${mode === "file" ? "bg-accent text-accent-foreground" : "text-muted hover:bg-surface-hover"}`}
+          className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors ${mode === "file" ? "btn-liquid-primary" : "text-muted hover:text-foreground"}`}
         >
           Upload File
         </button>

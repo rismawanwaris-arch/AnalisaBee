@@ -44,8 +44,10 @@ const EmployeePointsDashboardPage = lazy(() =>
 function PageLoader() {
   return (
     <div className="flex items-center justify-center p-16 text-xs text-muted">
-      <span className="w-2 h-2 rounded-full bg-accent animate-ping mr-2" />
-      Memuat halaman...
+      <div className="liquid-glass-pill rounded-full px-4 py-2 inline-flex items-center gap-2.5">
+        <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
+        <span className="font-medium text-foreground">Memuat halaman...</span>
+      </div>
     </div>
   );
 }

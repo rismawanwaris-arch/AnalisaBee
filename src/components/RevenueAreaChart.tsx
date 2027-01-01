@@ -84,13 +84,13 @@ export function RevenueAreaChart({
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-sm font-bold text-foreground tracking-tight">Tren Performa Harian</h2>
-            <span className="text-[11px] font-mono text-muted bg-surface-subtle border border-border/70 rounded px-1.5 py-0.5">
+            <h2 className="text-sm font-semibold text-foreground tracking-[-0.02em]">Tren Performa Harian</h2>
+            <span className="text-[11px] tabular-nums text-muted bg-surface-subtle border border-border/70 rounded-full px-2.5 py-0.5 font-medium">
               {activeData.length} hari{rangeView === "7d" && canToggleRange ? " terakhir" : ""}
             </span>
           </div>
           {showBaseline ? (
-            <p className="text-xs text-muted font-mono mt-0.5">
+            <p className="text-xs text-muted tabular-nums mt-0.5">
               {metric === "laporanHarianTotal" ? "Baseline target laporan harian:" : "Baseline target laba:"}{" "}
               <span className="font-semibold text-foreground">{formatRupiah(activeTarget!)}</span>/hari
             </p>
@@ -104,14 +104,14 @@ export function RevenueAreaChart({
 
         <div className="flex flex-wrap items-center gap-2">
           {canToggleRange && (
-            <div className="inline-flex rounded-lg border border-border/80 p-1 bg-surface-subtle shadow-2xs">
+            <div className="inline-flex rounded-full liquid-glass-pill p-1">
               <button
                 type="button"
                 onClick={() => setRangeView("7d")}
-                className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all ${
+                className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
                   rangeView === "7d"
-                    ? "bg-surface text-foreground shadow-xs border border-border/60"
-                    : "text-muted hover:text-foreground"
+                    ? "bg-accent/15 text-accent shadow-2xs"
+                    : "text-muted hover:text-foreground font-medium"
                 }`}
               >
                 7 Hari
@@ -119,10 +119,10 @@ export function RevenueAreaChart({
               <button
                 type="button"
                 onClick={() => setRangeView("all")}
-                className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all ${
+                className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
                   rangeView === "all"
-                    ? "bg-surface text-foreground shadow-xs border border-border/60"
-                    : "text-muted hover:text-foreground"
+                    ? "bg-accent/15 text-accent shadow-2xs"
+                    : "text-muted hover:text-foreground font-medium"
                 }`}
               >
                 Semua ({data.length} hari)
@@ -131,16 +131,16 @@ export function RevenueAreaChart({
           )}
 
           {/* Segmented Control Pill */}
-          <div className="inline-flex flex-wrap rounded-lg border border-border/80 p-1 bg-surface-subtle shadow-2xs">
+          <div className="inline-flex flex-wrap rounded-full liquid-glass-pill p-1">
             {(["subtotal", "labaRugi", "laporanHarianTotal"] as Metric[]).map((m) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setMetric(m)}
-                className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${
+                className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
                   metric === m
-                    ? "bg-surface text-foreground shadow-xs border border-border/60"
-                    : "text-muted hover:text-foreground"
+                    ? "bg-accent/15 text-accent shadow-2xs"
+                    : "text-muted hover:text-foreground font-medium"
                 }`}
               >
                 {METRIC_BUTTON_LABEL[m]}
@@ -195,13 +195,13 @@ export function RevenueAreaChart({
                   if (!active || !payload || !payload.length) return null;
                   const val = Number(payload[0].value);
                   return (
-                    <div className="rounded-xl border border-border/80 bg-surface/95 backdrop-blur-md p-3 shadow-lg text-xs space-y-1">
-                      <div className="font-medium text-muted font-mono">{formatDate(String(label))}</div>
-                      <div className="text-sm font-bold font-mono tabular-nums text-foreground flex items-center gap-1.5">
+                    <div className="rounded-[16px] liquid-glass-popover p-3 text-xs space-y-1">
+                      <div className="font-medium text-muted">{formatDate(String(label))}</div>
+                      <div className="text-sm font-semibold tabular-nums tracking-[-0.02em] text-foreground flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-accent inline-block" />
                         {formatRupiah(val)}
                       </div>
-                      <div className="text-[10px] text-muted">{METRIC_LABEL[metric]}</div>
+                      <div className="text-[11px] text-muted">{METRIC_LABEL[metric]}</div>
                     </div>
                   );
                 }}

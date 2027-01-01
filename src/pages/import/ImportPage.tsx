@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { formatNumber, formatDate } from "@/lib/format";
 import { ConfirmDeleteModal } from "@/components/ConfirmDeleteModal";
 import { ImportPreviewPanel, type ImportPreview } from "@/components/ImportPreviewPanel";
@@ -36,6 +37,7 @@ interface ImportHistoryItem {
 }
 
 export function ImportPage() {
+  const location = useLocation();
   const [branch, setBranch] = useState<"BANDUNG" | "CIMAHI">("BANDUNG");
   const [pendingFile, setPendingFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<ImportPreview | null>(null);
@@ -62,6 +64,15 @@ export function ImportPage() {
   useEffect(() => {
     loadHistory();
   }, [loadHistory]);
+
+  useEffect(() => {
+    if (location.hash) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }, [location.hash]);
 
   async function handleDelete() {
     if (!deleteTarget) return;
@@ -152,7 +163,7 @@ export function ImportPage() {
       </div>
 
       {/* Branch selector */}
-      <div className="rounded-xl border border-border/80 bg-surface p-4 shadow-xs">
+      <div className="rounded-[22px] glass-surface-card p-4">
         <p className="text-xs font-semibold text-foreground mb-3">Pilih Cabang untuk Import Ini</p>
         <div className="flex gap-3">
           {(["BANDUNG", "CIMAHI"] as const).map((b) => (
@@ -160,9 +171,9 @@ export function ImportPage() {
               key={b}
               type="button"
               onClick={() => setBranch(b)}
-              className={`flex-1 rounded-xl border px-4 py-3 text-sm font-semibold transition-all ${
+              className={`flex-1 rounded-[18px] border px-4 py-3 text-sm font-semibold transition-all ${
                 branch === b
-                  ? "border-accent bg-accent/10 text-accent"
+                  ? "border-accent/40 bg-accent/14 text-accent shadow-2xs"
                   : "border-border/80 bg-surface-subtle text-muted hover:text-foreground hover:bg-surface-hover"
               }`}
             >
@@ -177,7 +188,7 @@ export function ImportPage() {
 
       {!preview && (
         <div
-          className="relative rounded-2xl border-2 border-dashed border-border/80 hover:border-accent bg-surface p-10 text-center transition-all duration-200 shadow-xs group"
+          className="relative rounded-[24px] border-2 border-dashed border-border/80 hover:border-accent bg-surface backdrop-blur-lg p-10 text-center transition-all duration-200 group"
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
             e.preventDefault();
@@ -196,7 +207,7 @@ export function ImportPage() {
               if (file) handleFileSelected(file);
             }}
           />
-          <div className="w-12 h-12 rounded-2xl bg-accent/10 text-accent grid place-items-center mx-auto mb-3.5 group-hover:scale-105 transition-transform">
+          <div className="w-12 h-12 rounded-[16px] bg-accent/14 text-accent grid place-items-center mx-auto mb-3.5 group-hover:scale-105 transition-transform">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="17 8 12 3 7 8" />
@@ -205,7 +216,7 @@ export function ImportPage() {
           </div>
           <label
             htmlFor="file-input"
-            className="inline-flex items-center gap-1.5 cursor-pointer rounded-xl bg-accent text-accent-foreground px-4 py-2 text-xs font-semibold hover:bg-accent-hover transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 cursor-pointer rounded-full btn-liquid-primary px-5 py-2 text-xs font-semibold transition-all"
           >
             {previewLoading ? "Membaca file..." : "Pilih File Excel"}
           </label>
@@ -270,20 +281,20 @@ export function ImportPage() {
       <SpPointsImport />
 
       <div>
-        <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3">Retur Penjualan</h2>
-        <div className="rounded-xl border border-border/80 bg-surface p-4 shadow-xs">
+        <h2 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">Retur Penjualan</h2>
+        <div className="rounded-[22px] glass-surface-card p-4">
           <SalesReturnImport />
         </div>
       </div>
 
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">Riwayat Batch Import Penjualan &amp; Retur</h2>
-          <span className="text-[11px] font-mono text-muted bg-surface border border-border/80 rounded px-2 py-0.5">
+          <h2 className="text-xs font-semibold text-foreground uppercase tracking-wider">Riwayat Batch Import Penjualan &amp; Retur</h2>
+          <span className="text-[11px] tabular-nums text-muted bg-surface-subtle border border-border/80 rounded-full px-2.5 py-0.5">
             {history.length} batch
           </span>
         </div>
-        <div className="overflow-x-auto rounded-xl border border-border/80 bg-surface shadow-xs">
+        <div className="overflow-x-auto rounded-[22px] glass-surface-table">
           <table className="w-full text-xs">
             <thead className="bg-surface-subtle/70 text-muted text-left border-b border-border/80">
               <tr>

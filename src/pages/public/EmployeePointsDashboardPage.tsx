@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatNumber } from "@/lib/format";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface CategoryPointRow {
   category: string;
@@ -215,44 +216,69 @@ export function EmployeePointsDashboardPage({
   const otherBranchLabel = otherBranch === "CIMAHI" ? "Cimahi" : "Bandung";
 
   return (
-    <div className="min-h-screen bg-background px-4 py-6 md:px-8 md:py-8">
-      <div className="max-w-5xl mx-auto space-y-5">
-        <div className="text-center space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide uppercase bg-accent/10 text-accent border border-accent/20 mb-1">
-            Cabang {branchLabel}
+    <div className="min-h-screen px-4 py-5 md:px-8 md:py-7">
+      <div className="max-w-5xl mx-auto space-y-4">
+        {/* Floating Liquid Glass Wallboard Header */}
+        <header className="rounded-[26px] liquid-glass-chrome px-5 py-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-[13px] app-icon-glass text-white grid place-items-center text-xs font-bold shrink-0">
+                BE
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide uppercase bg-accent/14 text-accent border border-accent/25">
+                    Cabang {branchLabel}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/14 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    Auto-refresh 60s
+                  </span>
+                </div>
+                <h1 className="text-xl md:text-2xl font-semibold tracking-[-0.025em] text-foreground mt-1">
+                  Papan Poin Karyawan{category ? ` — ${CATEGORY_META[category].title}` : ""}
+                </h1>
+                <p className="text-xs text-muted">
+                  {isAttention
+                    ? `Peringkat pencapaian program poin atensi · Cabang ${branchLabel}`
+                    : `Peringkat pencapaian poin penjualan ${category ? CATEGORY_META[category].subtitle : ""} · Cabang ${branchLabel}`}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href={getBranchSwitchPath(otherBranch, category)}
+                className="inline-flex items-center gap-1 rounded-full liquid-glass-pill px-3 py-1.5 text-xs font-semibold text-accent hover:bg-surface-hover transition-colors"
+              >
+                Cabang {otherBranchLabel} ↗
+              </a>
+              <ThemeToggle />
+            </div>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            🏆 Papan Poin Karyawan{category ? ` — ${CATEGORY_META[category].title}` : ""}
-          </h1>
-          <p className="text-xs text-muted">
-            {isAttention
-              ? `Peringkat pencapaian program poin atensi · Cabang ${branchLabel}`
-              : `Peringkat pencapaian poin penjualan ${category ? CATEGORY_META[category].subtitle : ""} · Cabang ${branchLabel}`}
-          </p>
-          <div className="flex items-center justify-center gap-3 flex-wrap pt-1">
-            {(Object.keys(CATEGORY_META) as PublicCategory[])
-              .filter((c) => c !== category)
-              .map((c) => (
+
+          <div className="flex items-center gap-1.5 flex-wrap pt-2 border-t border-border/50">
+            {(Object.keys(CATEGORY_META) as PublicCategory[]).map((c) => {
+              const active = c === (category ?? "AKSESORIS");
+              return (
                 <a
                   key={c}
                   href={getCategoryPath(c, branch)}
-                  className="inline-block text-[11px] text-muted hover:text-accent underline underline-offset-2 transition-colors"
+                  className={`px-3 py-1 rounded-full text-xs transition-all ${
+                    active
+                      ? "btn-liquid-primary font-semibold"
+                      : "liquid-glass-pill text-muted hover:text-foreground font-medium"
+                  }`}
                 >
-                  Lihat {CATEGORY_META[c].title} →
+                  {CATEGORY_META[c].title}
                 </a>
-              ))}
-            <span className="text-muted/40 text-xs">·</span>
-            <a
-              href={getBranchSwitchPath(otherBranch, category)}
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-accent hover:underline underline-offset-2 transition-colors"
-            >
-              Ke Cabang {otherBranchLabel} ↗
-            </a>
+              );
+            })}
           </div>
-        </div>
+        </header>
 
         {/* Filters */}
-        <div className="rounded-xl border border-border/80 bg-surface p-3.5 flex flex-wrap items-center justify-center gap-3 shadow-xs">
+        <div className="rounded-[22px] glass-surface-card p-3.5 flex flex-wrap items-center justify-center gap-3">
           <div className="flex items-center gap-1.5">
             <input
               type="date"
@@ -261,7 +287,7 @@ export function EmployeePointsDashboardPage({
                 rangeTouchedRef.current = true;
                 setFrom(e.target.value);
               }}
-              className="rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+              className="rounded-xl border border-border/80 bg-surface-subtle/80 px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all"
             />
             <span className="text-muted text-xs">–</span>
             <input
@@ -271,13 +297,13 @@ export function EmployeePointsDashboardPage({
                 rangeTouchedRef.current = true;
                 setTo(e.target.value);
               }}
-              className="rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+              className="rounded-xl border border-border/80 bg-surface-subtle/80 px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all"
             />
           </div>
           <select
             value={outletId}
             onChange={(e) => setOutletId(e.target.value)}
-            className="rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 text-xs text-foreground min-w-40 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+            className="rounded-xl border border-border/80 bg-surface-subtle/80 px-3 py-1.5 text-xs text-foreground min-w-40 focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all"
           >
             <option value="">Semua Outlet</option>
             {data?.outlets.map((o) => (
@@ -286,11 +312,11 @@ export function EmployeePointsDashboardPage({
           </select>
           {data && !isAttention && (
             data.pointTarget > 0 ? (
-              <span className="text-[11px] font-mono text-muted bg-surface-subtle border border-border/60 rounded px-2 py-1">
+              <span className="text-[11px] tabular-nums text-muted bg-surface-subtle border border-border/60 rounded-full px-3 py-1 font-medium">
                 Target: {formatNumber(data.pointTarget)} poin
               </span>
             ) : (
-              <span className="text-[11px] font-mono text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded px-2 py-1">
+              <span className="text-[11px] text-amber-600 dark:text-amber-400 bg-amber-500/12 border border-amber-500/30 rounded-full px-3 py-1 font-medium">
                 Target belum diatur
               </span>
             )
@@ -319,14 +345,14 @@ export function EmployeePointsDashboardPage({
               const hit = row.achievementPct >= 100 && data.pointTarget > 0;
               const expanded = expandedId === row.employeeId;
               return (
-                <div key={row.employeeId} className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+                <div key={row.employeeId} className="rounded-[22px] glass-surface-table overflow-hidden">
                   <button
                     type="button"
                     onClick={() => toggleExpand(row.employeeId)}
-                    className="w-full p-4 flex items-center gap-4 text-left hover:bg-surface-hover/40 transition-colors"
+                    className="w-full p-4 flex items-center gap-4 text-left hover:bg-surface-hover transition-colors"
                   >
                     <div
-                      className={`w-9 h-9 shrink-0 rounded-full border grid place-items-center text-xs font-bold ${
+                      className={`w-9 h-9 shrink-0 rounded-full border grid place-items-center text-xs font-bold tabular-nums ${
                         idx < 3 ? RANK_BADGE[idx] : "bg-surface-subtle text-muted border-border/70"
                       }`}
                     >
@@ -335,7 +361,7 @@ export function EmployeePointsDashboardPage({
                     <div className="min-w-0 flex-1 space-y-1.5">
                       <div className="flex items-baseline justify-between gap-3 flex-wrap">
                         <div className="min-w-0 flex items-center gap-1.5">
-                          <span className="text-sm font-bold text-foreground truncate">{row.employeeName}</span>
+                          <span className="text-sm font-semibold tracking-[-0.015em] text-foreground truncate">{row.employeeName}</span>
                           {row.outlet && <span className="text-[11px] text-muted">{row.outlet}</span>}
                           <svg
                             width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
@@ -345,7 +371,7 @@ export function EmployeePointsDashboardPage({
                           </svg>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="text-sm font-mono font-bold text-foreground">{formatNumber(row.totalPoints)}</span>
+                          <span className="text-base tabular-nums font-semibold tracking-[-0.02em] text-foreground">{formatNumber(row.totalPoints)}</span>
                           {data.pointTarget > 0 ? (
                             <>
                               <span className="text-[11px] text-muted"> / {formatNumber(data.pointTarget)} poin</span>
@@ -376,7 +402,7 @@ export function EmployeePointsDashboardPage({
                               key={c.category}
                               className="text-[10px] font-medium text-muted bg-surface-subtle border border-border/60 rounded px-1.5 py-0.5"
                             >
-                              {c.category} +{formatNumber(c.points)}
+                              {c.category} {c.points >= 0 ? `+${formatNumber(c.points)}` : formatNumber(c.points)}
                             </span>
                           ))}
                         </div>

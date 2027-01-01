@@ -121,6 +121,8 @@ export function TransactionsPage() {
     return params;
   }
 
+  const urlRangeKey = JSON.stringify(urlRange);
+
   const load = useCallback(async () => {
     setLoading(true);
     try {
@@ -132,7 +134,7 @@ export function TransactionsPage() {
       setLoading(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlFrom, urlTo, urlItemId, urlOutletId, urlPage, JSON.stringify(urlRange)]);
+  }, [urlFrom, urlTo, urlItemId, urlOutletId, urlPage, urlRangeKey]);
 
   useEffect(() => {
     load();
@@ -193,7 +195,7 @@ export function TransactionsPage() {
       </div>
 
       {/* Filter Control Card */}
-      <div className="rounded-xl border border-border/80 bg-surface p-4 space-y-3.5 shadow-xs">
+      <div className="relative z-20 rounded-[22px] glass-surface-card p-4 space-y-3.5">
         <div className="flex flex-wrap items-end gap-3">
           <div>
             <label htmlFor="transactions-from" className="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">
@@ -331,7 +333,7 @@ export function TransactionsPage() {
             <button
               type="button"
               onClick={() => pushFilters(1)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-accent text-accent-foreground px-4 py-1.5 text-xs font-semibold hover:bg-accent-hover transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-full btn-liquid-primary px-4 py-1.5 text-xs font-semibold transition-all"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <polyline points="20 6 9 17 4 12" />
@@ -361,7 +363,7 @@ export function TransactionsPage() {
             type="button"
             onClick={exportCsv}
             disabled={!data || data.total === 0}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-surface px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-surface-hover disabled:opacity-40 transition-colors shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill px-3.5 py-1.5 text-xs font-semibold text-foreground hover:bg-surface-hover disabled:opacity-40 transition-colors"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -389,7 +391,7 @@ export function TransactionsPage() {
             <StatCard label="Total Omzet" value={formatRupiah(data.totals.subtotal)} />
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-border/80 bg-surface shadow-xs">
+          <div className="overflow-x-auto rounded-[22px] glass-surface-table">
             <table className="w-full text-xs">
               <thead className="bg-surface-subtle/70 text-muted text-left border-b border-border/80">
                 <tr>
@@ -455,7 +457,7 @@ export function TransactionsPage() {
                   type="button"
                   disabled={data.page <= 1}
                   onClick={() => pushFilters(data.page - 1)}
-                  className="rounded-lg border border-border/80 bg-surface px-3 py-1.5 text-xs font-medium hover:bg-surface-hover disabled:opacity-40 transition-colors shadow-2xs"
+                  className="rounded-full liquid-glass-pill px-3.5 py-1.5 text-xs font-medium hover:bg-surface-hover disabled:opacity-40 transition-colors"
                 >
                   Sebelumnya
                 </button>
@@ -463,7 +465,7 @@ export function TransactionsPage() {
                   type="button"
                   disabled={data.page >= data.totalPages}
                   onClick={() => pushFilters(data.page + 1)}
-                  className="rounded-lg border border-border/80 bg-surface px-3 py-1.5 text-xs font-medium hover:bg-surface-hover disabled:opacity-40 transition-colors shadow-2xs"
+                  className="rounded-full liquid-glass-pill px-3.5 py-1.5 text-xs font-medium hover:bg-surface-hover disabled:opacity-40 transition-colors"
                 >
                   Berikutnya
                 </button>

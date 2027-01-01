@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { REQUIRED_MENU_HREFS } from "@/lib/sidebarMenus";
+import { useAuth } from "./AuthContext";
 
 interface MenuVisibilityContextType {
   hiddenMenus: string[];
@@ -24,6 +25,7 @@ const MenuVisibilityContext = createContext<MenuVisibilityContextType>({
 });
 
 export function MenuVisibilityProvider({ children }: { children: React.ReactNode }) {
+  const { authenticated } = useAuth();
   const [hiddenMenus, setHiddenMenusState] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -45,8 +47,13 @@ export function MenuVisibilityProvider({ children }: { children: React.ReactNode
   }, []);
 
   useEffect(() => {
-    reload();
-  }, [reload]);
+    if (authenticated === true) {
+      reload();
+    } else if (authenticated === false) {
+      setHiddenMenusState([]);
+      setLoaded(true);
+    }
+  }, [authenticated, reload]);
 
   const isHidden = useCallback(
     (href: string) => {

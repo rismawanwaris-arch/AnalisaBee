@@ -26,16 +26,15 @@ export function StatCard({
       style={delayMs !== undefined ? { animationDelay: `${delayMs}ms` } : undefined}
       className={`${
         delayMs !== undefined ? "animate-enter " : ""
-      }group relative rounded-xl border border-border/80 bg-surface p-4 shadow-xs hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between overflow-hidden`}
+      }group relative rounded-[22px] glass-surface-card p-4 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden`}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-accent/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       <div>
-        <div className="text-xs font-semibold uppercase tracking-wider text-muted/80">{label}</div>
-        <div className="text-xl xl:text-2xl font-bold font-mono text-foreground mt-2 tracking-tight tabular-nums">
+        <div className="text-xs font-medium tracking-[-0.01em] text-muted">{label}</div>
+        <div className="text-xl xl:text-2xl font-semibold text-foreground mt-2 tracking-[-0.03em] tabular-nums">
           {displayValue}
         </div>
       </div>
-      {hint && <div className="text-[11px] text-muted font-medium mt-2">{hint}</div>}
+      {hint && <div className="text-xs text-muted font-medium mt-2">{hint}</div>}
     </div>
   );
 }

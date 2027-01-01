@@ -95,19 +95,19 @@ export function DashboardPage({ branch = "BANDUNG" }: DashboardPageProps) {
 
   if (!loading && data && neverImported) {
     return (
-      <div className="rounded-2xl border border-border/80 bg-surface p-12 text-center shadow-xs max-w-lg mx-auto my-8">
-        <div className="w-12 h-12 rounded-xl bg-accent/10 text-accent grid place-items-center mx-auto mb-4">
+      <div className="rounded-[26px] glass-surface-card p-12 text-center max-w-lg mx-auto my-8">
+        <div className="w-12 h-12 rounded-[16px] bg-accent/14 text-accent grid place-items-center mx-auto mb-4">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" />
           </svg>
         </div>
-        <h1 className="text-base font-bold text-foreground mb-1.5">Belum Ada Data Penjualan</h1>
+        <h1 className="text-base font-semibold tracking-[-0.02em] text-foreground mb-1.5">Belum Ada Data Penjualan</h1>
         <p className="text-xs text-muted mb-6 leading-relaxed">
           Import file Excel penjualan POS (.xls / .xlsx) pertama Anda untuk mulai melihat ringkasan omzet, laba, dan performa outlet.
         </p>
         <Link
           to="/import"
-          className="inline-flex items-center gap-2 rounded-lg bg-accent text-accent-foreground px-4 py-2.5 text-xs font-semibold hover:bg-accent-hover transition-all shadow-sm"
+          className="inline-flex items-center gap-2 rounded-full btn-liquid-primary px-5 py-2.5 text-xs font-semibold transition-all"
         >
           <span>Mulai Import Data</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -123,7 +123,7 @@ export function DashboardPage({ branch = "BANDUNG" }: DashboardPageProps) {
       {/* Page Header */}
       <div className="animate-enter flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-lg font-bold text-foreground tracking-tight">
+          <h1 className="text-lg font-semibold text-foreground tracking-[-0.02em]">
             Ringkasan Eksekutif{branch === "CIMAHI" ? " — Cimahi" : ""}
           </h1>
           <p className="text-xs text-muted mt-0.5">
@@ -139,7 +139,7 @@ export function DashboardPage({ branch = "BANDUNG" }: DashboardPageProps) {
           </p>
         </div>
         {data?.latestImport && (
-          <div className="inline-flex items-center gap-2 text-[11px] text-muted bg-surface border border-border/80 rounded-lg px-3 py-1.5 shadow-2xs">
+          <div className="inline-flex items-center gap-2 text-[11px] text-muted liquid-glass-pill rounded-full px-3.5 py-1.5">
             <span className="relative flex h-2 w-2 shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -154,7 +154,7 @@ export function DashboardPage({ branch = "BANDUNG" }: DashboardPageProps) {
       {/* Control Filter Bar */}
       <div
         style={{ animationDelay: "50ms" }}
-        className="animate-enter rounded-xl border border-border/80 bg-surface p-3.5 shadow-xs flex flex-wrap items-end gap-3"
+        className="animate-enter rounded-[22px] glass-surface-card p-3.5 flex flex-wrap items-end gap-3"
       >
         <div>
           <label htmlFor="dashboard-from" className="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">
@@ -165,7 +165,7 @@ export function DashboardPage({ branch = "BANDUNG" }: DashboardPageProps) {
             type="date"
             value={from}
             onChange={(e) => setFrom(e.target.value)}
-            className="rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+            className="h-9 rounded-xl border border-border/80 bg-surface-subtle/80 px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all"
           />
         </div>
         <div>
@@ -177,7 +177,7 @@ export function DashboardPage({ branch = "BANDUNG" }: DashboardPageProps) {
             type="date"
             value={to}
             onChange={(e) => setTo(e.target.value)}
-            className="rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+            className="h-9 rounded-xl border border-border/80 bg-surface-subtle/80 px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all"
           />
         </div>
         <div>
@@ -188,7 +188,7 @@ export function DashboardPage({ branch = "BANDUNG" }: DashboardPageProps) {
             id="dashboard-outlet"
             value={outletId}
             onChange={(e) => setOutletId(e.target.value)}
-            className="rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 text-xs font-medium text-foreground min-w-44 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+            className="h-9 rounded-xl border border-border/80 bg-surface-subtle/80 px-3 text-xs font-medium text-foreground min-w-44 focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all"
           >
             <option value="">Semua Outlet ({outlets.length})</option>
             {outlets.map((o) => (
@@ -201,7 +201,7 @@ export function DashboardPage({ branch = "BANDUNG" }: DashboardPageProps) {
         <button
           type="button"
           onClick={applyFilters}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-accent text-accent-foreground px-4 py-1.5 text-xs font-semibold hover:bg-accent-hover transition-all shadow-xs"
+          className="h-9 inline-flex items-center gap-1.5 rounded-full btn-liquid-primary px-4 text-xs font-semibold transition-all"
         >
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <polyline points="20 6 9 17 4 12" />
@@ -263,7 +263,7 @@ export function DashboardPage({ branch = "BANDUNG" }: DashboardPageProps) {
           </div>
         </div>
       ) : data.totals.transactionCount === 0 && data.trend.length === 0 ? (
-        <div className="animate-enter rounded-xl border border-dashed border-border/80 bg-surface/50 p-10 text-center space-y-2">
+        <div className="animate-enter rounded-[22px] border border-dashed border-border/80 bg-surface/50 backdrop-blur-md p-10 text-center space-y-2">
           <p className="text-xs text-muted font-medium">Tidak ada transaksi ditemukan pada rentang filter ini.</p>
           {!showAll && (
             <button
@@ -374,7 +374,7 @@ export function DashboardPage({ branch = "BANDUNG" }: DashboardPageProps) {
           {/* Area Chart Section */}
           <div
             style={{ animationDelay: "280ms" }}
-            className="animate-enter rounded-xl border border-border/80 bg-surface p-5 shadow-xs"
+            className="animate-enter rounded-[22px] glass-surface-card p-5"
           >
             <RevenueAreaChart
               data={data.trend}
@@ -391,7 +391,7 @@ export function DashboardPage({ branch = "BANDUNG" }: DashboardPageProps) {
               delayMs={340}
               rows={data.topItems.map((item) => ({
                 id: item.itemId,
-                href: `/items/${item.itemId}`,
+                href: `/items?id=${item.itemId}`,
                 label: item.name,
                 qty: item.qty,
                 subtotal: item.subtotal,

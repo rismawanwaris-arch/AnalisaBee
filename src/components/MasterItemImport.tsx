@@ -152,9 +152,9 @@ export function MasterItemImport() {
               setBranch(b);
               reset();
             }}
-            className={`flex-1 rounded-xl border px-4 py-3 text-sm font-semibold transition-all ${
+            className={`flex-1 rounded-[18px] border px-4 py-3 text-sm font-semibold transition-all ${
               branch === b
-                ? "border-accent bg-accent/10 text-accent"
+                ? "border-accent/40 bg-accent/14 text-accent shadow-2xs"
                 : "border-border/80 bg-surface-subtle text-muted hover:text-foreground hover:bg-surface-hover"
             }`}
           >
@@ -192,14 +192,14 @@ export function MasterItemImport() {
           <div className="flex flex-wrap items-center gap-2">
             <label
               htmlFor="master-item-file-input"
-              className="inline-flex items-center gap-1.5 cursor-pointer rounded-xl bg-accent text-accent-foreground px-4 py-2 text-xs font-semibold hover:bg-accent-hover transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 cursor-pointer rounded-full btn-liquid-primary px-4 py-2 text-xs font-semibold transition-all"
             >
               {previewLoading ? "Membaca file..." : `Unggah Master Item ${BRANCH_LABEL[branch]}`}
             </label>
             <a
               href={`/api/settings/master-items/template?branch=${branch}&mode=catalog`}
               download
-              className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-surface-subtle hover:bg-surface-hover text-foreground px-3.5 py-2 text-xs font-semibold transition-all shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill hover:bg-surface-hover text-foreground px-3.5 py-2 text-xs font-semibold transition-all"
               title="Unduh seluruh katalog item saat ini untuk cabang ini lengkap dengan kolom Merk untuk diedit dan diunggah kembali"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -212,7 +212,7 @@ export function MasterItemImport() {
             <a
               href={`/api/settings/master-items/template?branch=${branch}&mode=empty`}
               download
-              className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-surface-subtle hover:bg-surface-hover text-muted hover:text-foreground px-3 py-2 text-xs font-medium transition-all"
+              className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill hover:bg-surface-hover text-muted hover:text-foreground px-3.5 py-2 text-xs font-medium transition-all"
               title="Unduh template Excel kosong (hanya header & contoh baris)"
             >
               <span>Template Kosong (.xlsx)</span>

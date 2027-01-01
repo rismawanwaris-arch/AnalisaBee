@@ -165,7 +165,7 @@ export function ItemsByCategoryPage() {
       </div>
 
       {/* Filter bar */}
-      <div className="rounded-xl border border-border/80 bg-surface p-4 shadow-xs space-y-3">
+      <div className="rounded-[22px] glass-surface-card p-4 space-y-3">
         <div className="flex flex-wrap items-end gap-3">
           <div className="flex flex-col gap-1">
             <label htmlFor="items-by-category-from" className="text-[10px] font-semibold uppercase tracking-wider text-muted">Tanggal Mulai</label>
@@ -197,7 +197,7 @@ export function ItemsByCategoryPage() {
                 key={s.label}
                 type="button"
                 onClick={() => { setFrom(s.from); setTo(s.to); }}
-                className="rounded-lg border border-border/80 bg-surface-subtle px-2.5 py-1.5 text-[11px] font-medium text-muted hover:text-foreground hover:bg-surface-hover transition-colors"
+                className="rounded-full liquid-glass-pill px-3 py-1 text-[11px] font-medium text-muted hover:text-foreground hover:bg-surface-hover transition-colors"
               >
                 {s.label}
               </button>
@@ -311,7 +311,7 @@ function CategoryGroup({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+    <div className="rounded-[20px] glass-surface-table overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -326,7 +326,7 @@ function CategoryGroup({
       </button>
 
       {open && (
-        <div className="border-t border-border/60">
+        <div className="border-t border-border/60 overflow-x-auto">
           <table className="w-full text-xs">
             <thead className="bg-surface-subtle/60 text-muted text-left">
               <tr>

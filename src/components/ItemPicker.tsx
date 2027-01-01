@@ -71,7 +71,7 @@ export function ItemPicker({ selected, onSelect, placeholder, inputId }: ItemPic
           }}
           onFocus={() => setOpen(true)}
           placeholder={placeholder ?? "Ketik nama atau kode item..."}
-          className="w-full rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 text-xs text-foreground placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+          className="w-full rounded-xl border border-border/80 bg-surface-subtle/80 px-3 py-1.5 text-xs text-foreground placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all"
         />
         {query && (
           <button
@@ -90,7 +90,7 @@ export function ItemPicker({ selected, onSelect, placeholder, inputId }: ItemPic
       </div>
 
       {open && options.length > 0 && (
-        <ul className="absolute z-30 mt-1.5 w-full min-w-72 rounded-xl border border-border/80 bg-surface/95 backdrop-blur-md shadow-xl max-h-64 overflow-y-auto py-1 divide-y divide-border/40">
+        <ul className="absolute z-40 mt-1.5 w-full min-w-72 rounded-[18px] liquid-glass-popover max-h-64 overflow-y-auto py-1.5 divide-y divide-border/40">
           {options.map((opt) => (
             <li key={opt.id}>
               <button

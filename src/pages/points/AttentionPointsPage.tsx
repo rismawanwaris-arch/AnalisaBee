@@ -1,4 +1,5 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { formatDate, formatNumber } from "@/lib/format";
@@ -175,7 +176,7 @@ function SearchableEmployeeSelect({
       </button>
 
       {open && (
-        <div className="absolute z-40 mt-1 w-full min-w-[240px] rounded-xl border border-border/80 bg-surface shadow-xl overflow-hidden">
+        <div className="absolute z-40 mt-1.5 w-full min-w-[240px] rounded-[18px] liquid-glass-popover overflow-hidden">
           <div className="p-2 border-b border-border/60 bg-surface-subtle/50">
             <input
               ref={searchInputRef}
@@ -369,6 +370,17 @@ export function AttentionPointsPage({ branch = "BANDUNG" }: { branch?: "BANDUNG"
   useEffect(() => {
     setExpandedId(null);
   }, [periodKey]);
+
+  useEffect(() => {
+    if (!programModalOpen && !editingEntry) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (editingEntry && !editEntryBusy) setEditingEntry(null);
+      else if (programModalOpen && !progBusy) setProgramModalOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [programModalOpen, editingEntry, editEntryBusy, progBusy]);
 
   function invalidateAttentionQueries() {
     queryClient.invalidateQueries({ queryKey: ["attention-programs"] });
@@ -693,18 +705,18 @@ export function AttentionPointsPage({ branch = "BANDUNG" }: { branch?: "BANDUNG"
   return (
     <div className="space-y-4">
       {/* Control & Filter Card */}
-      <div className="rounded-xl border border-border/80 bg-surface p-4 space-y-3.5 shadow-xs">
+      <div className="rounded-[22px] glass-surface-card p-4 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex rounded-lg border border-border/80 p-1 bg-surface-subtle shadow-2xs">
+          <div className="inline-flex rounded-full liquid-glass-pill p-1">
             {(["day", "month", "range"] as Mode[]).map((m) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setMode(m)}
-                className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${
+                className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all ${
                   mode === m
-                    ? "bg-surface text-foreground shadow-xs border border-border/60"
-                    : "text-muted hover:text-foreground"
+                    ? "bg-accent/15 text-accent shadow-2xs"
+                    : "text-muted hover:text-foreground font-medium"
                 }`}
               >
                 {MODE_LABEL[m]}
@@ -720,7 +732,7 @@ export function AttentionPointsPage({ branch = "BANDUNG" }: { branch?: "BANDUNG"
                 setEditingProg(null);
                 setProgramModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-accent/40 bg-accent/10 hover:bg-accent/20 px-3 py-1.5 text-xs font-semibold text-accent transition-all shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-full border border-accent/35 bg-accent/14 hover:bg-accent/20 px-3.5 py-1.5 text-xs font-semibold text-accent transition-all"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
                 <path d="M12 5v14M5 12h14" />
@@ -731,7 +743,7 @@ export function AttentionPointsPage({ branch = "BANDUNG" }: { branch?: "BANDUNG"
               type="button"
               onClick={exportExcel}
               disabled={!leaderboardData || (leaderboardData.rows.length === 0 && (entriesData?.entries.length ?? 0) === 0) || excelBusy}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-surface-subtle hover:bg-surface-hover px-3 py-1.5 text-xs font-medium text-foreground transition-all disabled:opacity-50 shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill hover:bg-surface-hover px-3.5 py-1.5 text-xs font-medium text-foreground transition-all disabled:opacity-50"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -801,7 +813,7 @@ export function AttentionPointsPage({ branch = "BANDUNG" }: { branch?: "BANDUNG"
           <button
             type="button"
             onClick={applyFilters}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-accent text-accent-foreground px-4 py-1.5 text-xs font-semibold hover:bg-accent-hover transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-full btn-liquid-primary px-4 py-1.5 text-xs font-semibold transition-all"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <polyline points="20 6 9 17 4 12" />
@@ -818,7 +830,7 @@ export function AttentionPointsPage({ branch = "BANDUNG" }: { branch?: "BANDUNG"
       </div>
 
       {/* Input Poin Atensi Form Card */}
-      <div className="rounded-xl border border-border/80 bg-surface p-4 shadow-xs space-y-3">
+      <div className="relative z-20 rounded-[22px] glass-surface-card p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-bold text-foreground">Input Poin Atensi</h2>
@@ -952,14 +964,14 @@ export function AttentionPointsPage({ branch = "BANDUNG" }: { branch?: "BANDUNG"
 
       {/* View Switcher */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <div className="inline-flex rounded-xl border border-border/80 p-1 bg-surface-subtle shadow-2xs">
+        <div className="inline-flex rounded-full liquid-glass-pill p-1">
           <button
             type="button"
             onClick={() => setViewTab("leaderboard")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
               viewTab === "leaderboard"
-                ? "bg-surface text-foreground shadow-xs border border-border/60"
-                : "text-muted hover:text-foreground"
+                ? "bg-accent/15 text-accent shadow-2xs"
+                : "text-muted hover:text-foreground font-medium"
             }`}
           >
             Klasemen ({leaderboardData?.rows.length ?? 0})
@@ -967,10 +979,10 @@ export function AttentionPointsPage({ branch = "BANDUNG" }: { branch?: "BANDUNG"
           <button
             type="button"
             onClick={() => setViewTab("history")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
               viewTab === "history"
-                ? "bg-surface text-foreground shadow-xs border border-border/60"
-                : "text-muted hover:text-foreground"
+                ? "bg-accent/15 text-accent shadow-2xs"
+                : "text-muted hover:text-foreground font-medium"
             }`}
           >
             Riwayat Input ({entriesData?.entries.length ?? 0})
@@ -1000,7 +1012,8 @@ export function AttentionPointsPage({ branch = "BANDUNG" }: { branch?: "BANDUNG"
               Belum ada poin atensi untuk cabang {branch === "CIMAHI" ? "Cimahi" : "Bandung"} pada periode yang dipilih.
             </div>
           ) : (
-            <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+            <div className="rounded-[22px] glass-surface-table overflow-hidden">
+              <div className="overflow-x-auto">
               <table className="w-full text-xs">
                 <thead className="bg-surface-subtle/70 text-muted text-left border-b border-border/80">
                   <tr>
@@ -1093,6 +1106,7 @@ export function AttentionPointsPage({ branch = "BANDUNG" }: { branch?: "BANDUNG"
                   })}
                 </tbody>
               </table>
+              </div>
             </div>
           )}
         </>
@@ -1210,15 +1224,16 @@ export function AttentionPointsPage({ branch = "BANDUNG" }: { branch?: "BANDUNG"
       )}
 
       {/* Modal Kelola Program Atensi */}
-      {programModalOpen && (
+      {programModalOpen &&
+        createPortal(
         <div
           role="presentation"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 backdrop-blur-md p-4"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setProgramModalOpen(false);
           }}
         >
-          <div className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl border border-border/80 bg-surface shadow-2xl overflow-hidden">
+          <div className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-[28px] liquid-glass-modal overflow-hidden">
             <div className="px-5 py-4 border-b border-border/70 flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold text-foreground">Kelola Program Poin Atensi</h3>
@@ -1442,19 +1457,21 @@ export function AttentionPointsPage({ branch = "BANDUNG" }: { branch?: "BANDUNG"
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Modal Edit Entry */}
-      {editingEntry && (
+      {editingEntry &&
+        createPortal(
         <div
           role="presentation"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 backdrop-blur-md p-4"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setEditingEntry(null);
           }}
         >
-          <div className="w-full max-w-md rounded-2xl border border-border/80 bg-surface p-5 shadow-2xl space-y-4">
+          <div className="w-full max-w-md rounded-[26px] liquid-glass-modal p-5 space-y-4">
             <h3 className="text-base font-bold text-foreground">Edit Input Poin Atensi</h3>
             <form onSubmit={handleSaveEntryEdit} className="space-y-3">
               <div>
@@ -1541,7 +1558,8 @@ export function AttentionPointsPage({ branch = "BANDUNG" }: { branch?: "BANDUNG"
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

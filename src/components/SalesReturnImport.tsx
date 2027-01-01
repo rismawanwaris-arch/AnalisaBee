@@ -135,9 +135,9 @@ export function SalesReturnImport() {
               setBranch(b);
               reset();
             }}
-            className={`flex-1 rounded-xl border px-4 py-3 text-sm font-semibold transition-all ${
+            className={`flex-1 rounded-[18px] border px-4 py-3 text-sm font-semibold transition-all ${
               branch === b
-                ? "border-accent bg-accent/10 text-accent"
+                ? "border-accent/40 bg-accent/14 text-accent shadow-2xs"
                 : "border-border/80 bg-surface-subtle text-muted hover:text-foreground hover:bg-surface-hover"
             }`}
           >
@@ -161,7 +161,7 @@ export function SalesReturnImport() {
           />
           <label
             htmlFor="sales-return-file-input"
-            className="inline-flex items-center gap-1.5 cursor-pointer rounded-xl bg-accent text-accent-foreground px-4 py-2 text-xs font-semibold hover:bg-accent-hover transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 cursor-pointer rounded-full btn-liquid-primary px-4 py-2 text-xs font-semibold transition-all"
           >
             {previewLoading ? "Membaca file..." : `Unggah Retur Penjualan ${BRANCH_LABEL[branch]}`}
           </label>

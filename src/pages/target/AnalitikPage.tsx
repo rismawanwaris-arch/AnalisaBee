@@ -49,11 +49,13 @@ const LINE_COLORS: Record<string, string> = {
 };
 
 const tooltipStyle = {
-  background: "var(--surface)",
+  background: "var(--surface-overlay)",
+  backdropFilter: "blur(18px)",
   border: "1px solid var(--border)",
-  borderRadius: 12,
+  borderRadius: 16,
   fontSize: 12,
-  boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+  color: "var(--foreground)",
+  boxShadow: "var(--shadow-glass)",
 };
 
 export function AnalitikPage({ branch = "BANDUNG" }: { branch?: "BANDUNG" | "CIMAHI" }) {
@@ -257,7 +259,7 @@ function DateBar({
   onApply: () => void;
 }) {
   return (
-    <div className="rounded-xl border border-border/80 bg-surface p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+    <div className="rounded-[22px] glass-surface-card p-3.5 flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-3">
         <label htmlFor="analitik-date" className="text-xs font-semibold text-muted">Tanggal Analisis:</label>
         <input
@@ -265,12 +267,12 @@ function DateBar({
           type="date"
           value={date}
           onChange={(e) => setDate(e.target.value)}
-          className="rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+          className="rounded-xl border border-border/80 bg-surface-subtle/80 px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all"
         />
         <button
           type="button"
           onClick={onApply}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-accent text-accent-foreground px-3.5 py-1.5 text-xs font-semibold hover:bg-accent-hover transition-all shadow-xs"
+          className="inline-flex items-center gap-1.5 rounded-full btn-liquid-primary px-4 py-1.5 text-xs font-semibold transition-all"
         >
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <polyline points="20 6 9 17 4 12" />
@@ -284,10 +286,10 @@ function DateBar({
 
 function ChartCard({ title, desc, children }: { title: string; desc: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-border/80 bg-surface p-5 space-y-2 shadow-xs">
+    <div className="rounded-[22px] glass-surface-card p-5 space-y-2">
       <div>
-        <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">{title}</h3>
-        <p className="text-[11px] text-muted">{desc}</p>
+        <h3 className="text-xs font-semibold tracking-[-0.01em] text-foreground">{title}</h3>
+        <p className="text-xs text-muted">{desc}</p>
       </div>
       <div className="pt-2">{children}</div>
     </div>

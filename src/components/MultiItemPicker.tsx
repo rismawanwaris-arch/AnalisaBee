@@ -133,7 +133,7 @@ export function MultiItemPicker({ selected, onChange, placeholder, inputId }: Mu
           onClick={openDropdown}
           aria-expanded={open}
           aria-haspopup="listbox"
-          className={`w-full rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 pr-12 text-xs text-left truncate focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all ${
+          className={`w-full rounded-xl border border-border/80 bg-surface-subtle/80 px-3 py-1.5 pr-12 text-xs text-left truncate focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all ${
             selected.length === 0 ? "text-muted/70" : "text-foreground font-medium"
           }`}
           title={selected.length > 0 ? selected.map((i) => i.name).join(", ") : undefined}
@@ -171,25 +171,25 @@ export function MultiItemPicker({ selected, onChange, placeholder, inputId }: Mu
       </div>
 
       {open && (
-        <div className="absolute z-30 mt-1.5 w-full min-w-80 rounded-xl border border-border/80 bg-surface/95 backdrop-blur-md shadow-xl overflow-hidden">
-          <div className="p-2 border-b border-border/60 space-y-1.5 bg-surface-subtle/40">
+        <div className="absolute z-40 mt-1.5 w-full min-w-80 rounded-[18px] liquid-glass-popover overflow-hidden">
+          <div className="p-2.5 border-b border-border/60 space-y-1.5 bg-surface-subtle/40">
             <input
               ref={searchInputRef}
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Ketik nama atau kode item..."
-              className="w-full rounded-lg border border-border/80 bg-surface px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent"
+              className="w-full rounded-xl border border-border/80 bg-surface px-3 py-1.5 text-xs text-foreground placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent"
             />
-            <div className="grid grid-cols-3 gap-1 rounded-lg bg-surface p-0.5 border border-border/60">
+            <div className="grid grid-cols-3 gap-1 rounded-full bg-surface-subtle p-0.5 border border-border/60">
               {BRANCH_TABS.map((tab) => (
                 <button
                   key={tab.key}
                   type="button"
                   onClick={() => setBranchFilter(tab.key)}
-                  className={`rounded-md py-1 text-[11px] font-medium transition-colors ${
+                  className={`rounded-full py-1 text-[11px] font-medium transition-colors ${
                     branchFilter === tab.key
-                      ? "bg-accent text-accent-foreground shadow-2xs font-semibold"
+                      ? "btn-liquid-primary font-semibold"
                       : "text-muted hover:text-foreground"
                   }`}
                 >

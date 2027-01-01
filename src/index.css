@@ -1,87 +1,133 @@
 @import "tailwindcss";
 
-/* AnalisaBEe — Modern Enterprise Analytics design tokens.
-   Light mode: "Crisp Slate White". Dark mode: "Deep Obsidian". */
+/* Bind Tailwind `dark:*` utilities to `[data-theme="dark"]` (managed by ThemeContext)
+   while explicitly excluding `.report-paper` so printed/WhatsApp-exported reports
+   always render in crisp light mode even when the user is in Dark Mode. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *):not(:where(.report-paper, .report-paper *)));
+
+/* AnalisaBEe — Apple macOS Tahoe Liquid Glass Design Tokens.
+   Light mode: "Frosted Daylight". Dark mode: "Deep Midnight Aurora". */
 
 :root {
-  --background: #f8fafc;
-  --surface: #ffffff;
-  --surface-sidebar: #ffffff;
-  --surface-subtle: #f1f5f9;
-  --surface-active: #e0e7ff;
-  --surface-hover: #f1f5f9;
-  --border: #e2e8f0;
-  --border-subtle: #cbd5e1;
-  --foreground: #0f172a;
-  --muted: #475569;
-  --faint: #94a3b8;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  color-scheme: light;
+  --background: #e9eff8;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #f8fafd;
+  --surface-sticky: rgba(244, 247, 253, 0.92);
+  --surface-sidebar: rgba(255, 255, 255, 0.46);
+  --surface-subtle: rgba(240, 245, 252, 0.68);
+  --surface-active: rgba(0, 122, 255, 0.14);
+  --surface-hover: rgba(15, 23, 42, 0.048);
+  --surface-overlay: rgba(255, 255, 255, 0.90);
+  --border: rgba(15, 23, 42, 0.09);
+  --border-subtle: rgba(15, 23, 42, 0.15);
+  --foreground: #0b1220;
+  --muted: #516075;
+  --faint: #8594a8;
+  --accent: #007aff;
+  --accent-hover: #0062cc;
   --accent-foreground: #ffffff;
   --positive: #059669;
   --negative: #e11d48;
-  --ring: #3b82f6;
+  --ring: #007aff;
+
+  /* Liquid Glass optical & specular tokens */
+  --glass-chrome-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.44) 100%);
+  --glass-pill-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.56) 100%);
+  --glass-card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.70) 100%);
+  --glass-table-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.82) 100%);
+  --glass-modal-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.84) 100%);
+  --glass-rim-chrome: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.44) 36%, rgba(15, 23, 42, 0.06) 72%, rgba(255, 255, 255, 0.62) 100%);
+  --glass-rim-card: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.36) 38%, rgba(15, 23, 42, 0.06) 74%, rgba(255, 255, 255, 0.50) 100%);
+  --glass-outer-ring: rgba(15, 23, 42, 0.06);
+  --glass-inner-glow: rgba(255, 255, 255, 0.28);
+  --shadow-glass: 0 16px 38px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 6px 22px rgba(15, 23, 42, 0.055), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --btn-primary-highlight: rgba(255, 255, 255, 0.32);
+  --btn-primary-shadow: 0 3px 10px rgba(0, 122, 255, 0.22);
 
   /* Status pairs — background / text */
-  --status-hit-bg: #ecfdf5;
+  --status-hit-bg: rgba(16, 185, 129, 0.14);
   --status-hit-text: #059669;
-  --status-track-bg: #eff6ff;
-  --status-track-text: #2563eb;
-  --status-deficit-bg: #fff1f2;
+  --status-track-bg: rgba(0, 122, 255, 0.14);
+  --status-track-text: #007aff;
+  --status-deficit-bg: rgba(225, 29, 72, 0.14);
   --status-deficit-text: #e11d48;
-  --status-alert-bg: #fffbeb;
+  --status-alert-bg: rgba(217, 119, 6, 0.14);
   --status-alert-text: #d97706;
 
   /* Chart */
-  --chart-line: #2563eb;
-  --chart-area-start: rgba(37, 99, 235, 0.25);
-  --chart-area-end: rgba(37, 99, 235, 0.0);
-  --chart-grid: #f1f5f9;
-  --chart-baseline: #94a3b8;
+  --chart-line: #007aff;
+  --chart-area-start: rgba(0, 122, 255, 0.28);
+  --chart-area-end: rgba(0, 122, 255, 0.0);
+  --chart-grid: rgba(15, 23, 42, 0.06);
+  --chart-baseline: #64748b;
 }
 
 :root[data-theme="dark"] {
-  --background: #090d16;
-  --surface: #0f172a;
-  --surface-sidebar: #0b1120;
-  --surface-subtle: #131c31;
-  --surface-active: #1e293b;
-  --surface-hover: #182339;
-  --border: #1e293b;
-  --border-subtle: #334155;
-  --foreground: #f8fafc;
-  --muted: #94a3b8;
+  color-scheme: dark;
+  --background: #050814;
+  --surface: rgba(18, 25, 42, 0.72);
+  --surface-solid: #0d1322;
+  --surface-sticky: rgba(13, 19, 34, 0.92);
+  --surface-sidebar: rgba(20, 27, 45, 0.48);
+  --surface-subtle: rgba(30, 41, 64, 0.56);
+  --surface-active: rgba(10, 132, 255, 0.22);
+  --surface-hover: rgba(255, 255, 255, 0.055);
+  --surface-overlay: rgba(16, 23, 39, 0.92);
+  --border: rgba(255, 255, 255, 0.10);
+  --border-subtle: rgba(255, 255, 255, 0.16);
+  --foreground: #f5f7fb;
+  --muted: #9aa7bd;
   --faint: #64748b;
-  --accent: #38bdf8;
-  --accent-hover: #0ea5e9;
-  --accent-foreground: #090d16;
+  --accent: #0a84ff;
+  --accent-hover: #389bff;
+  --accent-foreground: #ffffff;
   --positive: #34d399;
   --negative: #fb7185;
-  --ring: #38bdf8;
+  --ring: #0a84ff;
 
-  --status-hit-bg: #064e3b;
+  /* Liquid Glass optical & specular tokens */
+  --glass-chrome-bg: linear-gradient(160deg, rgba(24, 32, 54, 0.56) 0%, rgba(14, 20, 36, 0.48) 100%);
+  --glass-pill-bg: linear-gradient(160deg, rgba(32, 42, 68, 0.56) 0%, rgba(20, 28, 48, 0.48) 100%);
+  --glass-card-bg: linear-gradient(160deg, rgba(20, 28, 47, 0.72) 0%, rgba(14, 20, 35, 0.66) 100%);
+  --glass-table-bg: linear-gradient(160deg, rgba(17, 24, 41, 0.84) 0%, rgba(12, 18, 32, 0.80) 100%);
+  --glass-modal-bg: linear-gradient(160deg, rgba(20, 28, 48, 0.88) 0%, rgba(13, 19, 34, 0.84) 100%);
+  --glass-rim-chrome: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 32%, rgba(255, 255, 255, 0.03) 66%, rgba(255, 255, 255, 0.10) 100%);
+  --glass-rim-card: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 34%, rgba(255, 255, 255, 0.025) 68%, rgba(255, 255, 255, 0.08) 100%);
+  --glass-outer-ring: rgba(0, 0, 0, 0.24);
+  --glass-inner-glow: rgba(255, 255, 255, 0.035);
+  --shadow-glass: 0 20px 48px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.32), 0 1px 3px rgba(0, 0, 0, 0.20);
+  --btn-primary-highlight: rgba(255, 255, 255, 0.18);
+  --btn-primary-shadow: 0 3px 12px rgba(10, 132, 255, 0.22);
+
+  --status-hit-bg: rgba(16, 185, 129, 0.18);
   --status-hit-text: #6ee7b7;
-  --status-track-bg: #172554;
+  --status-track-bg: rgba(10, 132, 255, 0.22);
   --status-track-text: #93c5fd;
-  --status-deficit-bg: #4c0519;
+  --status-deficit-bg: rgba(244, 63, 94, 0.20);
   --status-deficit-text: #fda4af;
-  --status-alert-bg: #451a03;
+  --status-alert-bg: rgba(245, 158, 11, 0.20);
   --status-alert-text: #fcd34d;
 
   --chart-line: #38bdf8;
-  --chart-area-start: rgba(56, 189, 248, 0.3);
+  --chart-area-start: rgba(56, 189, 248, 0.30);
   --chart-area-end: rgba(56, 189, 248, 0.0);
-  --chart-grid: #172033;
+  --chart-grid: rgba(255, 255, 255, 0.06);
   --chart-baseline: #64748b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-surface-sticky: var(--surface-sticky);
   --color-surface-sidebar: var(--surface-sidebar);
   --color-surface-subtle: var(--surface-subtle);
   --color-surface-active: var(--surface-active);
   --color-surface-hover: var(--surface-hover);
+  --color-surface-overlay: var(--surface-overlay);
   --color-border: var(--border);
   --color-border-subtle: var(--border-subtle);
   --color-foreground: var(--foreground);
@@ -102,21 +148,233 @@
   --color-status-alert-text: var(--status-alert-text);
   --color-chart-baseline: var(--chart-baseline);
   --color-chart-grid: var(--chart-grid);
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Roboto Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Roboto Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   body {
-    background: var(--background);
+    position: relative;
+    background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Fixed macOS Tahoe ambient wallpaper canvas — gives Liquid Glass surfaces
+     gentle chromatic depth to refract while staying 60fps during scroll. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--background);
+    background-image:
+      radial-gradient(at 8% 12%, rgba(96, 165, 250, 0.44) 0px, transparent 46%),
+      radial-gradient(at 90% 10%, rgba(165, 180, 252, 0.38) 0px, transparent 44%),
+      radial-gradient(at 82% 88%, rgba(56, 189, 248, 0.36) 0px, transparent 48%),
+      radial-gradient(at 15% 85%, rgba(196, 181, 253, 0.32) 0px, transparent 46%);
+  }
+
+  :root[data-theme="dark"] body::before {
+    background-color: var(--background);
+    background-image:
+      radial-gradient(at 10% 14%, rgba(14, 116, 144, 0.40) 0px, transparent 48%),
+      radial-gradient(at 88% 14%, rgba(67, 56, 202, 0.38) 0px, transparent 45%),
+      radial-gradient(at 80% 86%, rgba(3, 105, 161, 0.34) 0px, transparent 48%),
+      radial-gradient(at 18% 82%, rgba(88, 28, 135, 0.26) 0px, transparent 46%);
   }
 
   *,
   ::before,
   ::after {
     border-color: var(--border);
+  }
+
+  /* Keep native <select> popup menus legible across OS/browsers even when the
+     select trigger itself uses a translucent glass background, and align native
+     date/month/time/select heights so filter bars never step unevenly. */
+  select option,
+  select optgroup {
+    background-color: var(--surface-solid);
+    color: var(--foreground);
+  }
+
+  input[type="date"],
+  input[type="month"],
+  input[type="time"],
+  select {
+    min-height: 2.125rem;
+  }
+}
+
+/* ==========================================================================
+   Apple macOS Tahoe Liquid Glass Material Tiers
+   Layered in `@layer components` so Tailwind utilities (`sticky`, `absolute`,
+   `z-*`, `rounded-*`) always take precedence without conflict.
+   Uses a continuous 1px masked diagonal specular rim (`::before`) instead of
+   a mismatched `border-top` so rounded corners stay silky-smooth with zero
+   harsh white top-edge band.
+   ========================================================================== */
+@layer components {
+  .liquid-glass-chrome,
+  .liquid-glass-pill,
+  .glass-surface-card,
+  .glass-surface-table,
+  .liquid-glass-modal,
+  .liquid-glass-popover {
+    position: relative;
+  }
+
+  .liquid-glass-chrome::before,
+  .liquid-glass-pill::before,
+  .glass-surface-card::before,
+  .glass-surface-table::before,
+  .liquid-glass-modal::before,
+  .liquid-glass-popover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  /* Tier 1: Floating Navigation & Chrome (Sidebar, Topbar, Wallboard Header) */
+  .liquid-glass-chrome {
+    background: var(--glass-chrome-bg);
+    backdrop-filter: blur(28px) saturate(1.9);
+    -webkit-backdrop-filter: blur(28px) saturate(1.9);
+    box-shadow:
+      0 0 0 1px var(--glass-outer-ring),
+      inset 0 1px 14px var(--glass-inner-glow),
+      var(--shadow-glass);
+  }
+  .liquid-glass-chrome::before {
+    background: var(--glass-rim-chrome);
+  }
+
+  /* Tier 2: Floating Pill Controls & Segmented Bars */
+  .liquid-glass-pill {
+    background: var(--glass-pill-bg);
+    backdrop-filter: blur(18px) saturate(1.75);
+    -webkit-backdrop-filter: blur(18px) saturate(1.75);
+    box-shadow:
+      0 0 0 1px var(--glass-outer-ring),
+      inset 0 1px 8px var(--glass-inner-glow),
+      0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+  .liquid-glass-pill::before {
+    background: var(--glass-rim-chrome);
+  }
+
+  /* Tier 2b: Content Cards & Filter Bars (no default overflow:hidden so nested
+     combobox/picker popovers are never clipped; focus-within elevates stacking) */
+  .glass-surface-card {
+    background: var(--glass-card-bg);
+    backdrop-filter: blur(18px) saturate(1.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow:
+      0 0 0 1px var(--glass-outer-ring),
+      inset 0 1px 10px var(--glass-inner-glow),
+      var(--shadow-card);
+  }
+  .glass-surface-card::before {
+    background: var(--glass-rim-card);
+  }
+  .glass-surface-card:focus-within {
+    z-index: 25;
+  }
+
+  /* Tier 3: High-Readability Frosted Tables & Popovers/Modals */
+  .glass-surface-table {
+    background: var(--glass-table-bg);
+    backdrop-filter: blur(16px) saturate(1.35);
+    -webkit-backdrop-filter: blur(16px) saturate(1.35);
+    box-shadow:
+      0 0 0 1px var(--glass-outer-ring),
+      inset 0 1px 8px var(--glass-inner-glow),
+      var(--shadow-card);
+  }
+  .glass-surface-table::before {
+    background: var(--glass-rim-card);
+  }
+
+  .liquid-glass-modal {
+    background: var(--glass-modal-bg);
+    backdrop-filter: blur(28px) saturate(1.85);
+    -webkit-backdrop-filter: blur(28px) saturate(1.85);
+    box-shadow:
+      0 0 0 1px var(--glass-outer-ring),
+      inset 0 1px 14px var(--glass-inner-glow),
+      var(--shadow-glass);
+  }
+  .liquid-glass-modal::before {
+    background: var(--glass-rim-chrome);
+  }
+
+  .liquid-glass-popover {
+    background: var(--surface-overlay);
+    backdrop-filter: blur(22px) saturate(1.75);
+    -webkit-backdrop-filter: blur(22px) saturate(1.75);
+    box-shadow:
+      0 0 0 1px var(--glass-outer-ring),
+      var(--shadow-glass);
+  }
+  .liquid-glass-popover::before {
+    background: var(--glass-rim-chrome);
+  }
+
+  /* Multi-layered Liquid Glass App Icon ("BE") */
+  .app-icon-glass {
+    background: linear-gradient(145deg, #38bdf8 0%, #007aff 52%, #4f46e5 100%);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.55),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.22),
+      0 5px 14px rgba(0, 122, 255, 0.28);
+  }
+
+  /* Tactile macOS Tahoe Primary Action Button */
+  .btn-liquid-primary {
+    background: linear-gradient(180deg, #218bff 0%, #007aff 100%);
+    color: #ffffff;
+    box-shadow:
+      inset 0 1px 0 var(--btn-primary-highlight),
+      var(--btn-primary-shadow);
+  }
+  .btn-liquid-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #3697ff 0%, #006ee6 100%);
+    box-shadow:
+      inset 0 1px 0 var(--btn-primary-highlight),
+      0 5px 16px rgba(0, 122, 255, 0.30);
+  }
+}
+
+/* Sticky table headers/footers inside scrollable containers need higher opacity
+   so scrolling rows do not visually bleed into header labels. */
+thead.sticky,
+tfoot.sticky {
+  background-color: var(--surface-sticky);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Accessibility fallback when the OS/browser requests reduced transparency */
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass-chrome,
+  .liquid-glass-pill,
+  .glass-surface-card,
+  .glass-surface-table,
+  .liquid-glass-modal,
+  .liquid-glass-popover {
+    background: var(--surface-solid) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 }
 
@@ -139,7 +397,16 @@
 /* Tabular lining figures so financial columns line up when scanned vertically. */
 .font-mono,
 .tabular-nums {
-  font-feature-settings: "tnum" 1, "zero" 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 ::selection {
@@ -148,37 +415,46 @@
 }
 
 /* Printed/exported reports (Target Sales Harian, etc.) always render in the
-   light palette, regardless of the app's current theme — a shared or printed
-   business document shouldn't change look based on the viewer's dark-mode
-   preference, and it prints cleanly without heavy ink use. Re-declaring the
-   tokens here shadows the :root[data-theme="dark"] values for everything
-   inside .report-paper, without touching any component markup. */
+   solid light palette, regardless of the app's current theme — a shared or
+   printed business document shouldn't change look based on dark-mode
+   preference, and html2canvas-pro requires solid opaque surfaces without
+   backdrop-filter for razor-sharp WhatsApp/print JPEG exports. */
 .report-paper {
+  color-scheme: light;
   --background: #f8fafc;
   --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-sticky: #f1f5f9;
   --surface-sidebar: #ffffff;
   --surface-subtle: #f1f5f9;
   --surface-active: #e0e7ff;
   --surface-hover: #f1f5f9;
+  --surface-overlay: #ffffff;
   --border: #e2e8f0;
   --border-subtle: #cbd5e1;
   --foreground: #0f172a;
   --muted: #475569;
   --faint: #94a3b8;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  --accent: #007aff;
+  --accent-hover: #0062cc;
   --accent-foreground: #ffffff;
   --positive: #059669;
   --negative: #e11d48;
-  --ring: #3b82f6;
+  --ring: #007aff;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+}
+
+.report-paper,
+.report-paper * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* Toggled on .report-paper for the instant html2canvas is capturing the JPEG
-   (see exportJpeg in TargetReportPage) — the on-screen table is sized dense
-   for daily interactive scanning, but a screenshot shared over WhatsApp/print
-   needs bigger, comfortable-to-read text. Only touches vertical padding, not
-   horizontal, so it stays visually "padat" (dense) rather than turning into
-   a spacious report — just legible at actual size instead of needing a pinch-zoom. */
+   (see exportJpeg in TargetReportPage). */
 .report-paper.exporting h2 {
   font-size: 1.65rem;
 }
@@ -210,8 +486,10 @@
     max-width: none !important;
     margin: 0 !important;
   }
-  body {
+  body,
+  body::before {
     background: #ffffff !important;
+    background-image: none !important;
   }
 }
 

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { StatCard } from "@/components/StatCard";
 import { ConfirmDeleteModal } from "@/components/ConfirmDeleteModal";
 import { useAuth } from "@/context/AuthContext";
@@ -116,6 +117,15 @@ export function DataExplorerPage() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    if (!detailRow) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDetailRow(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [detailRow]);
 
   function toggleSort(key: SortKey) {
     if (sortKey === key) {
@@ -272,7 +282,7 @@ export function DataExplorerPage() {
       </div>
 
       {/* Control Bar */}
-      <div className="rounded-xl border border-border/80 bg-surface p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+      <div className="rounded-[22px] glass-surface-card p-3.5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
             <label htmlFor="analisa-data-from" className="text-xs font-semibold text-muted">Dari:</label>
@@ -282,7 +292,7 @@ export function DataExplorerPage() {
               value={from}
               disabled={allTime}
               onChange={(e) => setFrom(e.target.value)}
-              className="rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all disabled:opacity-40"
+              className="rounded-xl border border-border/80 bg-surface-subtle/80 px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all disabled:opacity-40"
             />
           </div>
           <div className="flex items-center gap-2">
@@ -293,21 +303,21 @@ export function DataExplorerPage() {
               value={to}
               disabled={allTime}
               onChange={(e) => setTo(e.target.value)}
-              className="rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all disabled:opacity-40"
+              className="rounded-xl border border-border/80 bg-surface-subtle/80 px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all disabled:opacity-40"
             />
           </div>
           <button
             type="button"
             onClick={load}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-accent text-accent-foreground px-3.5 py-1.5 text-xs font-semibold hover:bg-accent-hover transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-full btn-liquid-primary px-4 py-1.5 text-xs font-semibold transition-all"
           >
             Terapkan
           </button>
           <button
             type="button"
             onClick={() => setAllTime((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-all ${
-              allTime ? "bg-accent/10 border-accent/40 text-accent" : "border-border/70 bg-surface text-muted hover:bg-surface-hover"
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+              allTime ? "bg-accent/15 border border-accent/35 text-accent" : "liquid-glass-pill text-muted hover:text-foreground"
             }`}
           >
             Semua Waktu
@@ -315,7 +325,7 @@ export function DataExplorerPage() {
           <select
             value={sourceFilter}
             onChange={(e) => setSourceFilter(e.target.value as Source | "")}
-            className="rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+            className="rounded-xl border border-border/80 bg-surface-subtle/80 px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all"
           >
             <option value="">Semua Jenis</option>
             <option value="SALE">Data Penjualan</option>
@@ -328,7 +338,7 @@ export function DataExplorerPage() {
             <button
               type="button"
               onClick={() => setBulkConfirmOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition-all"
+              className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/12 px-3.5 py-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition-all"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="3 6 5 6 21 6" />
@@ -339,7 +349,7 @@ export function DataExplorerPage() {
           )}
           <a
             href={exportUrl()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border/70 bg-surface px-3.5 py-1.5 text-xs font-semibold text-foreground hover:bg-surface-hover transition-all"
+            className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill px-3.5 py-1.5 text-xs font-semibold text-foreground hover:bg-surface-hover transition-all"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" />
@@ -373,7 +383,7 @@ export function DataExplorerPage() {
       </div>
 
       {/* Table */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-table overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead className="bg-surface-subtle/70 border-b border-border/80">
@@ -540,15 +550,17 @@ export function DataExplorerPage() {
       </div>
 
       {/* Detail Modal */}
-      {detailRow && (
+      {detailRow &&
+        createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
+          role="presentation"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 backdrop-blur-md p-4"
           onMouseDown={(e) => { if (e.target === e.currentTarget) setDetailRow(null); }}
         >
-          <div className="w-full max-w-md rounded-2xl border border-border/80 bg-surface p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-md rounded-[26px] liquid-glass-modal p-6 space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-base font-bold text-foreground">Detail Transaksi</h2>
+                <h2 className="text-base font-semibold tracking-[-0.02em] text-foreground">Detail Transaksi</h2>
                 <span className={`inline-block mt-1 text-[10px] font-bold tracking-wide px-2 py-0.5 rounded-full border ${SOURCE_BADGE[detailRow.source]}`}>
                   {SOURCE_LABEL[detailRow.source]}
                 </span>
@@ -558,8 +570,8 @@ export function DataExplorerPage() {
                   </span>
                 )}
               </div>
-              <button type="button" onClick={() => setDetailRow(null)} className="text-muted hover:text-foreground">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <button type="button" onClick={() => setDetailRow(null)} className="p-1.5 rounded-full liquid-glass-pill text-muted hover:text-foreground">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
               </button>
@@ -573,7 +585,8 @@ export function DataExplorerPage() {
               ))}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Bulk Delete Confirmation */}

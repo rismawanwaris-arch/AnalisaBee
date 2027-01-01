@@ -387,7 +387,7 @@ export function TargetReportPage({ branch = "BANDUNG" }: { branch?: "BANDUNG" | 
   return (
     <div className="space-y-4">
       {/* Control Bar */}
-      <div className="rounded-xl border border-border/80 bg-surface p-3.5 shadow-xs flex flex-wrap items-center justify-between gap-3 no-print">
+      <div className="rounded-[22px] glass-surface-card p-3.5 flex flex-wrap items-center justify-between gap-3 no-print">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <label htmlFor="target-report-from" className="text-xs font-semibold text-muted">Dari:</label>
           <input
@@ -396,7 +396,7 @@ export function TargetReportPage({ branch = "BANDUNG" }: { branch?: "BANDUNG" | 
             value={from}
             max={to || undefined}
             onChange={(e) => setFrom(e.target.value)}
-            className="rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+            className="rounded-xl border border-border/80 bg-surface-subtle/80 px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all"
           />
           <label htmlFor="target-report-to" className="text-xs font-semibold text-muted">Sampai:</label>
           <input
@@ -405,12 +405,12 @@ export function TargetReportPage({ branch = "BANDUNG" }: { branch?: "BANDUNG" | 
             value={to}
             min={from || undefined}
             onChange={(e) => setTo(e.target.value)}
-            className="rounded-lg border border-border/80 bg-surface-subtle px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+            className="rounded-xl border border-border/80 bg-surface-subtle/80 px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/25 focus:border-accent transition-all"
           />
           <button
             type="button"
             onClick={applyRange}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-accent text-accent-foreground px-3.5 py-1.5 text-xs font-semibold hover:bg-accent-hover transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-full btn-liquid-primary px-4 py-1.5 text-xs font-semibold transition-all"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <polyline points="20 6 9 17 4 12" />
@@ -424,7 +424,7 @@ export function TargetReportPage({ branch = "BANDUNG" }: { branch?: "BANDUNG" | 
             type="button"
             onClick={exportExcel}
             disabled={!data || excelBusy}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-surface-subtle hover:bg-surface-hover px-3 py-1.5 text-xs font-medium text-foreground transition-all disabled:opacity-50 shadow-2xs"
+            className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill hover:bg-surface-hover px-3.5 py-1.5 text-xs font-medium text-foreground transition-all disabled:opacity-50"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -435,7 +435,7 @@ export function TargetReportPage({ branch = "BANDUNG" }: { branch?: "BANDUNG" | 
             type="button"
             onClick={exportJpeg}
             disabled={!data || jpegBusy}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-surface-subtle hover:bg-surface-hover px-3 py-1.5 text-xs font-medium text-foreground transition-all disabled:opacity-50 shadow-2xs"
+            className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill hover:bg-surface-hover px-3.5 py-1.5 text-xs font-medium text-foreground transition-all disabled:opacity-50"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -448,7 +448,7 @@ export function TargetReportPage({ branch = "BANDUNG" }: { branch?: "BANDUNG" | 
             type="button"
             onClick={() => window.print()}
             disabled={!data}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-surface-subtle hover:bg-surface-hover px-3 py-1.5 text-xs font-medium text-foreground transition-all disabled:opacity-50 shadow-2xs"
+            className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill hover:bg-surface-hover px-3.5 py-1.5 text-xs font-medium text-foreground transition-all disabled:opacity-50"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <polyline points="6 9 6 2 18 2 18 9" />

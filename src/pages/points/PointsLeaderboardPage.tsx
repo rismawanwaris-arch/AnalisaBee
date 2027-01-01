@@ -264,17 +264,17 @@ export function PointsLeaderboardPage({ branch = "BANDUNG", category }: PointsLe
   return (
     <div className="space-y-4">
       {/* Control Card */}
-      <div className="rounded-xl border border-border/80 bg-surface p-4 space-y-3.5 shadow-xs">
-        <div className="inline-flex rounded-lg border border-border/80 p-1 bg-surface-subtle shadow-2xs">
+      <div className="rounded-[22px] glass-surface-card p-4 space-y-3.5">
+        <div className="inline-flex rounded-full liquid-glass-pill p-1">
           {(["day", "month", "range"] as Mode[]).map((m) => (
             <button
               key={m}
               type="button"
               onClick={() => setMode(m)}
-              className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${
+              className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all ${
                 mode === m
-                  ? "bg-surface text-foreground shadow-xs border border-border/60"
-                  : "text-muted hover:text-foreground"
+                  ? "bg-accent/15 text-accent shadow-2xs"
+                  : "text-muted hover:text-foreground font-medium"
               }`}
             >
               {MODE_LABEL[m]}
@@ -342,7 +342,7 @@ export function PointsLeaderboardPage({ branch = "BANDUNG", category }: PointsLe
           <button
             type="button"
             onClick={applyFilters}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-accent text-accent-foreground px-4 py-1.5 text-xs font-semibold hover:bg-accent-hover transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-full btn-liquid-primary px-4 py-1.5 text-xs font-semibold transition-all"
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <polyline points="20 6 9 17 4 12" />
@@ -354,12 +354,12 @@ export function PointsLeaderboardPage({ branch = "BANDUNG", category }: PointsLe
               Periode: <strong className="text-foreground">{formatDate(data.from)}</strong> – <strong className="text-foreground">{formatDate(data.to)}</strong>
             </span>
           )}
-          <div className="flex items-center gap-2 ml-auto">
+          <div className="flex items-center gap-2 ml-auto flex-wrap">
             <button
               type="button"
               onClick={exportExcel}
               disabled={!data || data.rows.length === 0 || excelBusy}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-surface-subtle hover:bg-surface-hover px-3 py-1.5 text-xs font-medium text-foreground transition-all disabled:opacity-50 shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill hover:bg-surface-hover px-3.5 py-1.5 text-xs font-medium text-foreground transition-all disabled:opacity-50"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -367,7 +367,7 @@ export function PointsLeaderboardPage({ branch = "BANDUNG", category }: PointsLe
               <span>{excelBusy ? "Memproses..." : "Export Excel"}</span>
             </button>
             {data && (
-              <span className="text-[11px] text-muted font-mono bg-surface-subtle border border-border/60 rounded px-2 py-1">
+              <span className="text-[11px] text-muted tabular-nums bg-surface-subtle border border-border/60 rounded-full px-2.5 py-1">
                 1 poin = {formatRupiah(pointRupiahRate)} (atur di Settings)
               </span>
             )}
@@ -387,7 +387,8 @@ export function PointsLeaderboardPage({ branch = "BANDUNG", category }: PointsLe
           Belum ada akumulasi poin pegawai untuk periode yang dipilih.
         </div>
       ) : (
-        <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+        <div className="rounded-[22px] glass-surface-table overflow-hidden">
+          <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead className="bg-surface-subtle/70 text-muted text-left border-b border-border/80">
               <tr>
@@ -413,7 +414,7 @@ export function PointsLeaderboardPage({ branch = "BANDUNG", category }: PointsLe
                     >
                       <td className="px-4 py-3 text-muted tabular-nums">
                         <span
-                          className={`w-5 h-5 rounded-md grid place-items-center text-[10px] font-bold font-mono ${
+                          className={`w-6 h-6 rounded-full grid place-items-center text-[11px] font-bold tabular-nums ${
                             rank === 1
                               ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30"
                               : rank === 2
@@ -483,6 +484,7 @@ export function PointsLeaderboardPage({ branch = "BANDUNG", category }: PointsLe
               })}
             </tbody>
           </table>
+          </div>
         </div>
       )}
     </div>

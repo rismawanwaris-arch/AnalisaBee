@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { formatDate, formatNumber, formatRupiah } from "@/lib/format";
 import { PurchaseBatchHistory, type PurchaseBatchHistoryHandle } from "@/components/PurchaseBatchHistory";
 import { usePeriod } from "@/context/PeriodContext";
@@ -243,6 +244,22 @@ export function PurchasesPage() {
     loadData();
   }, [loadData]);
 
+  useEffect(() => {
+    if (!activeInvoiceDetail && !detailLoading && !showImportModal) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (showImportModal && !importBusy) {
+        setShowImportModal(false);
+        setPreviewData(null);
+        setImportError(null);
+      } else if (activeInvoiceDetail) {
+        setActiveInvoiceDetail(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeInvoiceDetail, detailLoading, showImportModal, importBusy]);
+
   // Open invoice detail modal
   async function openInvoiceDetail(idOrNumber: number | string) {
     setDetailLoading(true);
@@ -388,11 +405,11 @@ export function PurchasesPage() {
   return (
     <div className="space-y-5">
       {/* Page Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border/70">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border/60">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0" />
-            <h1 className="text-xl font-bold tracking-tight text-foreground">Pembelian &amp; Suplier</h1>
+            <span className="w-2.5 h-2.5 rounded-full bg-accent shrink-0" />
+            <h1 className="text-xl font-semibold tracking-[-0.025em] text-foreground">Pembelian &amp; Suplier</h1>
           </div>
           <p className="text-xs text-muted mt-1 leading-relaxed">
             Analisis rekapitulasi belanja masuk per vendor / suplier serta pemeriksaan nota faktur pembelian barang.
@@ -405,7 +422,7 @@ export function PurchasesPage() {
               setImportError(null);
               setShowImportModal(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-accent text-accent-foreground px-3.5 py-1.5 text-xs font-semibold hover:bg-accent-hover transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-full btn-liquid-primary px-4 py-1.5 text-xs font-semibold transition-all"
           >
             📥 Import Nota Pembelian
           </button>
@@ -430,10 +447,10 @@ export function PurchasesPage() {
       )}
 
       {/* Filter Bar */}
-      <div className="rounded-xl border border-border/80 bg-surface p-4 shadow-xs space-y-3">
+      <div className="rounded-[22px] glass-surface-card p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Quick Presets */}
-          <div className="inline-flex rounded-lg bg-surface-subtle p-1 border border-border/60">
+          <div className="inline-flex rounded-full liquid-glass-pill p-1">
             {(
               [
                 ["this_month", periodStartDay > 1 ? "Periode Berjalan" : "Bulan Ini"],
@@ -445,8 +462,8 @@ export function PurchasesPage() {
                 key={p}
                 type="button"
                 onClick={() => applyDatePreset(p)}
-                className={`px-3 py-1 text-xs font-semibold rounded-md transition-all ${
-                  datePreset === p ? "bg-surface text-foreground shadow-xs" : "text-muted hover:text-foreground"
+                className={`px-3.5 py-1 text-xs font-semibold rounded-full transition-all ${
+                  datePreset === p ? "bg-accent/15 text-accent shadow-2xs" : "text-muted hover:text-foreground font-medium"
                 }`}
               >
                 {label}
@@ -474,10 +491,11 @@ export function PurchasesPage() {
         {/* Detailed Filter Inputs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 pt-1">
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">
+            <label htmlFor="purchases-from-date" className="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">
               Dari Tanggal
             </label>
             <input
+              id="purchases-from-date"
               type="date"
               value={fromDate}
               onChange={(e) => {
@@ -488,10 +506,11 @@ export function PurchasesPage() {
             />
           </div>
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">
+            <label htmlFor="purchases-to-date" className="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">
               Sampai Tanggal
             </label>
             <input
+              id="purchases-to-date"
               type="date"
               value={toDate}
               onChange={(e) => {
@@ -502,10 +521,11 @@ export function PurchasesPage() {
             />
           </div>
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">
+            <label htmlFor="purchases-vendor" className="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">
               Pilih Suplier / Vendor
             </label>
             <select
+              id="purchases-vendor"
               value={selectedVendor}
               onChange={(e) => setSelectedVendor(e.target.value)}
               className="w-full rounded-lg border border-border/80 bg-surface-subtle px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent"
@@ -519,10 +539,11 @@ export function PurchasesPage() {
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">
+            <label htmlFor="purchases-outlet" className="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">
               Cabang / Gudang Penerima
             </label>
             <select
+              id="purchases-outlet"
               value={selectedOutlet}
               onChange={(e) => setSelectedOutlet(e.target.value)}
               className="w-full rounded-lg border border-border/80 bg-surface-subtle px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent"
@@ -536,10 +557,11 @@ export function PurchasesPage() {
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">
+            <label htmlFor="purchases-search" className="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">
               Pencarian Cepat
             </label>
             <input
+              id="purchases-search"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -551,46 +573,46 @@ export function PurchasesPage() {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="rounded-xl border border-border/80 bg-surface p-4 shadow-2xs">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Total Belanja Masuk</p>
-          <p className="text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+        <div className="rounded-[22px] glass-surface-card p-4">
+          <p className="text-xs font-medium text-muted">Total Belanja Masuk</p>
+          <p className="text-xl font-semibold tabular-nums tracking-[-0.03em] text-emerald-600 dark:text-emerald-400 mt-1.5">
             {formatRupiah(summary?.totalSpend ?? 0)}
           </p>
-          <p className="text-[11px] text-muted mt-0.5">Nilai kotor seluruh faktur pembelian</p>
+          <p className="text-xs text-muted mt-1">Nilai kotor seluruh faktur pembelian</p>
         </div>
-        <div className="rounded-xl border border-border/80 bg-surface p-4 shadow-2xs">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Total Nota / Faktur</p>
-          <p className="text-xl font-bold font-mono text-foreground mt-1">
+        <div className="rounded-[22px] glass-surface-card p-4">
+          <p className="text-xs font-medium text-muted">Total Nota / Faktur</p>
+          <p className="text-xl font-semibold tabular-nums tracking-[-0.03em] text-foreground mt-1.5">
             {formatNumber(summary?.invoiceCount ?? 0)} <span className="text-xs font-normal text-muted">nota</span>
           </p>
-          <p className="text-[11px] text-muted mt-0.5">Transaksi nota pembelian masuk</p>
+          <p className="text-xs text-muted mt-1">Transaksi nota pembelian masuk</p>
         </div>
-        <div className="rounded-xl border border-border/80 bg-surface p-4 shadow-2xs">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Suplier Aktif</p>
-          <p className="text-xl font-bold font-mono text-indigo-600 dark:text-indigo-400 mt-1">
+        <div className="rounded-[22px] glass-surface-card p-4">
+          <p className="text-xs font-medium text-muted">Suplier Aktif</p>
+          <p className="text-xl font-semibold tabular-nums tracking-[-0.03em] text-accent mt-1.5">
             {formatNumber(summary?.vendorCount ?? 0)} <span className="text-xs font-normal text-muted">suplier</span>
           </p>
-          <p className="text-[11px] text-muted mt-0.5">Vendor yang menyuplai barang</p>
+          <p className="text-xs text-muted mt-1">Vendor yang menyuplai barang</p>
         </div>
-        <div className="rounded-xl border border-border/80 bg-surface p-4 shadow-2xs">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Total Kuantitas Masuk</p>
-          <p className="text-xl font-bold font-mono text-foreground mt-1">
+        <div className="rounded-[22px] glass-surface-card p-4">
+          <p className="text-xs font-medium text-muted">Total Kuantitas Masuk</p>
+          <p className="text-xl font-semibold tabular-nums tracking-[-0.03em] text-foreground mt-1.5">
             {formatNumber(summary?.totalQty ?? 0)} <span className="text-xs font-normal text-muted">pcs</span>
           </p>
-          <p className="text-[11px] text-muted mt-0.5">{formatNumber(summary?.distinctItemCount ?? 0)} varian barang</p>
+          <p className="text-xs text-muted mt-1">{formatNumber(summary?.distinctItemCount ?? 0)} varian barang</p>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-border/80 gap-2">
+      <div className="inline-flex flex-wrap rounded-full liquid-glass-pill p-1 gap-1">
         <button
           type="button"
           onClick={() => setActiveTab("vendors")}
-          className={`px-4 py-2 text-xs font-semibold border-b-2 transition-all ${
+          className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-all ${
             activeTab === "vendors"
-              ? "border-accent text-accent"
-              : "border-transparent text-muted hover:text-foreground"
+              ? "bg-accent/15 text-accent shadow-2xs"
+              : "text-muted hover:text-foreground font-medium"
           }`}
         >
           🏢 Rekap per Suplier ({vendorRows.length})
@@ -598,10 +620,10 @@ export function PurchasesPage() {
         <button
           type="button"
           onClick={() => setActiveTab("invoices")}
-          className={`px-4 py-2 text-xs font-semibold border-b-2 transition-all ${
+          className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-all ${
             activeTab === "invoices"
-              ? "border-accent text-accent"
-              : "border-transparent text-muted hover:text-foreground"
+              ? "bg-accent/15 text-accent shadow-2xs"
+              : "text-muted hover:text-foreground font-medium"
           }`}
         >
           🧾 Daftar Nota / Faktur ({invoices.length})
@@ -609,10 +631,10 @@ export function PurchasesPage() {
         <button
           type="button"
           onClick={() => setActiveTab("items")}
-          className={`px-4 py-2 text-xs font-semibold border-b-2 transition-all ${
+          className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-all ${
             activeTab === "items"
-              ? "border-accent text-accent"
-              : "border-transparent text-muted hover:text-foreground"
+              ? "bg-accent/15 text-accent shadow-2xs"
+              : "text-muted hover:text-foreground font-medium"
           }`}
         >
           📦 Item Terbanyak Dibeli ({topItems.length})
@@ -621,7 +643,7 @@ export function PurchasesPage() {
 
       {/* TAB 1: PER VENDOR / SUPLIER */}
       {activeTab === "vendors" && (
-        <div className="rounded-xl border border-border/80 bg-surface overflow-hidden shadow-xs">
+        <div className="rounded-[22px] glass-surface-table overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead className="bg-surface-subtle/80 text-muted text-left border-b border-border/80">
@@ -709,7 +731,7 @@ export function PurchasesPage() {
 
       {/* TAB 2: DAFTAR NOTA / FAKTUR */}
       {activeTab === "invoices" && (
-        <div className="rounded-xl border border-border/80 bg-surface overflow-hidden shadow-xs">
+        <div className="rounded-[22px] glass-surface-table overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead className="bg-surface-subtle/80 text-muted text-left border-b border-border/80">
@@ -784,7 +806,7 @@ export function PurchasesPage() {
 
       {/* TAB 3: TOP ITEM TERBANYAK DIBELI */}
       {activeTab === "items" && (
-        <div className="rounded-xl border border-border/80 bg-surface overflow-hidden shadow-xs">
+        <div className="rounded-[22px] glass-surface-table overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead className="bg-surface-subtle/80 text-muted text-left border-b border-border/80">
@@ -847,9 +869,16 @@ export function PurchasesPage() {
       />
 
       {/* MODAL DETAIL NOTA FAKTUR PEMBELIAN */}
-      {(activeInvoiceDetail || detailLoading) && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="w-full max-w-4xl rounded-2xl bg-surface border border-border shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      {(activeInvoiceDetail || detailLoading) &&
+        createPortal(
+        <div
+          role="presentation"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/45 backdrop-blur-md"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setActiveInvoiceDetail(null);
+          }}
+        >
+          <div className="w-full max-w-4xl rounded-[28px] liquid-glass-modal overflow-hidden flex flex-col max-h-[90vh]">
             {detailLoading && (
               <div className="p-16 text-center text-muted text-xs">Memuat nota pembelian...</div>
             )}
@@ -959,13 +988,21 @@ export function PurchasesPage() {
               </>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* MODAL IMPORT PEMBELIAN */}
-      {showImportModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-2xl bg-surface border border-border shadow-2xl p-6 space-y-4 overflow-y-auto">
+      {showImportModal &&
+        createPortal(
+        <div
+          role="presentation"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/45 backdrop-blur-md"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) resetImportModal();
+          }}
+        >
+          <div className="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-[28px] liquid-glass-modal p-6 space-y-4 overflow-y-auto">
             {/* Header Modal */}
             <div className="flex items-center justify-between pb-3 border-b border-border/80">
               <div className="flex items-center gap-2">
@@ -1164,6 +1201,8 @@ export function PurchasesPage() {
 
                     <div className="space-y-2 pt-1 border-t border-amber-500/20">
                       <label
+                        htmlFor="dup-mode-skip"
+                        aria-label="Lewati Faktur Duplikat"
                         className={`flex items-start gap-3 p-2.5 rounded-lg border transition-all cursor-pointer ${
                           duplicateMode === "skip"
                             ? "border-emerald-500/60 bg-emerald-500/10 shadow-xs"
@@ -1171,6 +1210,7 @@ export function PurchasesPage() {
                         }`}
                       >
                         <input
+                          id="dup-mode-skip"
                           type="radio"
                           name="duplicateMode"
                           value="skip"
@@ -1178,19 +1218,21 @@ export function PurchasesPage() {
                           onChange={() => setDuplicateMode("skip")}
                           className="mt-0.5 text-emerald-600 focus:ring-emerald-500"
                         />
-                        <div className="space-y-0.5">
-                          <div className="text-xs font-bold text-foreground flex items-center gap-1.5">
+                        <span className="block space-y-0.5">
+                          <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
                             <span>✅ Lewati Faktur Duplikat (Rekomendasi Aman)</span>
-                          </div>
-                          <p className="text-[11px] text-muted leading-relaxed">
+                          </span>
+                          <span className="block text-[11px] text-muted leading-relaxed">
                             {previewData.newCount > 0
                               ? `Hanya ${previewData.newCount} faktur baru yang akan diimpor. Sebanyak ${previewData.duplicateCount} faktur yang sudah ada tidak akan diubah atau digandakan.`
                               : `Semua ${previewData.duplicateCount} faktur sudah ada di database. Tidak ada data baru yang akan diimpor.`}
-                          </p>
-                        </div>
+                          </span>
+                        </span>
                       </label>
 
                       <label
+                        htmlFor="dup-mode-overwrite"
+                        aria-label="Timpa atau Perbarui Faktur Lama"
                         className={`flex items-start gap-3 p-2.5 rounded-lg border transition-all cursor-pointer ${
                           duplicateMode === "overwrite"
                             ? "border-amber-500/60 bg-amber-500/10 shadow-xs"
@@ -1198,6 +1240,7 @@ export function PurchasesPage() {
                         }`}
                       >
                         <input
+                          id="dup-mode-overwrite"
                           type="radio"
                           name="duplicateMode"
                           value="overwrite"
@@ -1205,14 +1248,14 @@ export function PurchasesPage() {
                           onChange={() => setDuplicateMode("overwrite")}
                           className="mt-0.5 text-amber-600 focus:ring-amber-500"
                         />
-                        <div className="space-y-0.5">
-                          <div className="text-xs font-bold text-foreground">
+                        <span className="block space-y-0.5">
+                          <span className="block text-xs font-bold text-foreground">
                             ⚠️ Timpa / Perbarui Faktur Lama yang Sudah Ada
-                          </div>
-                          <p className="text-[11px] text-muted leading-relaxed">
+                          </span>
+                          <span className="block text-[11px] text-muted leading-relaxed">
                             Perbarui {previewData.duplicateCount} faktur lama dengan data item dan nilai baru dari file ini.
-                          </p>
-                        </div>
+                          </span>
+                        </span>
                       </label>
                     </div>
                   </div>
@@ -1363,7 +1406,8 @@ export function PurchasesPage() {
               </div>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

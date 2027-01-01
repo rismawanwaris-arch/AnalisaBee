@@ -144,7 +144,7 @@ export function PointRulesExcelImport({ onSuccess, onClose }: PointRulesExcelImp
   );
 
   return (
-    <div className="rounded-xl border border-accent/30 bg-accent/5 p-5 space-y-4 transition-all">
+    <div className="rounded-[20px] glass-surface-card p-5 space-y-4 transition-all">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-border/60">
         <div>
@@ -178,14 +178,14 @@ export function PointRulesExcelImport({ onSuccess, onClose }: PointRulesExcelImp
 
       {/* Tabs & Date Selector */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-lg bg-surface-subtle p-1 border border-border/60">
+        <div className="inline-flex rounded-full liquid-glass-pill p-1">
           <button
             type="button"
             onClick={() => setActiveTab("upload")}
-            className={`px-3 py-1 text-xs font-semibold rounded-md transition-all ${
+            className={`px-3.5 py-1 text-xs font-semibold rounded-full transition-all ${
               activeTab === "upload"
-                ? "bg-surface text-foreground shadow-xs"
-                : "text-muted hover:text-foreground"
+                ? "bg-accent/15 text-accent shadow-2xs"
+                : "text-muted hover:text-foreground font-medium"
             }`}
           >
             📁 Unggah File (.xlsx / .xls / .csv)
@@ -193,10 +193,10 @@ export function PointRulesExcelImport({ onSuccess, onClose }: PointRulesExcelImp
           <button
             type="button"
             onClick={() => setActiveTab("paste")}
-            className={`px-3 py-1 text-xs font-semibold rounded-md transition-all ${
+            className={`px-3.5 py-1 text-xs font-semibold rounded-full transition-all ${
               activeTab === "paste"
-                ? "bg-surface text-foreground shadow-xs"
-                : "text-muted hover:text-foreground"
+                ? "bg-accent/15 text-accent shadow-2xs"
+                : "text-muted hover:text-foreground font-medium"
             }`}
           >
             📋 Salin &amp; Tempel Teks
@@ -221,6 +221,8 @@ export function PointRulesExcelImport({ onSuccess, onClose }: PointRulesExcelImp
       {activeTab === "upload" && (
         <div>
           <div
+            role="button"
+            tabIndex={0}
             onDragOver={(e) => {
               e.preventDefault();
               setIsDragging(true);
@@ -234,6 +236,12 @@ export function PointRulesExcelImport({ onSuccess, onClose }: PointRulesExcelImp
               }
             }}
             onClick={() => fileInputRef.current?.click()}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                fileInputRef.current?.click();
+              }
+            }}
             className={`cursor-pointer rounded-xl border-2 border-dashed p-6 text-center transition-all ${
               isDragging
                 ? "border-accent bg-accent/10"

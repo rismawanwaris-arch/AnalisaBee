@@ -52,9 +52,9 @@ function Field({ label, value, warn }: { label: string; value: string; warn?: bo
     <div className="min-w-0">
       <span className="text-muted">{label}: </span>
       {value ? (
-        <span className={`font-medium ${warn ? "text-rose-400" : "text-foreground"}`}>{value}</span>
+        <span className={`font-medium ${warn ? "text-rose-600 dark:text-rose-400" : "text-foreground"}`}>{value}</span>
       ) : (
-        <span className="text-rose-400 font-semibold">KOSONG ⚠</span>
+        <span className="text-rose-600 dark:text-rose-400 font-semibold">KOSONG ⚠</span>
       )}
     </div>
   );
@@ -67,7 +67,7 @@ function RowDataGrid({
   namaItem: string; qty: string; pegawai: string;
 }) {
   return (
-    <div className="mt-1.5 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-[11px] bg-black/10 rounded-lg px-3 py-2">
+    <div className="mt-1.5 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-[11px] bg-surface-subtle border border-border/60 rounded-xl px-3 py-2">
       <Field label="No Transaksi" value={noTransaksi} />
       <Field label="Tanggal" value={tanggal} />
       <Field label="Pegawai" value={pegawai} />
@@ -140,12 +140,12 @@ export function ImportPreviewPanel({
   }
 
   return (
-    <div className="rounded-xl border border-border/80 bg-surface p-5 space-y-5 shadow-xs">
+    <div className="rounded-[22px] glass-surface-card p-5 space-y-5">
       {/* Header */}
       <div>
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
-          <h2 className="text-base font-bold text-foreground">Pratinjau Data: {filename}</h2>
+          <span className="w-2.5 h-2.5 rounded-full bg-accent" />
+          <h2 className="text-base font-semibold tracking-[-0.02em] text-foreground">Pratinjau Data: {filename}</h2>
         </div>
         <p className="text-xs text-muted mt-1 leading-relaxed">
           Data belum disimpan ke database. Periksa rekap baris baru dan baris yang terdeteksi duplikat sebelum melakukan konfirmasi import.
@@ -262,7 +262,7 @@ export function ImportPreviewPanel({
           </div>
           <p className="text-[11px] text-muted mb-2">
             Baris duplikat <strong>tidak akan diimport ulang</strong>.
-            Klik baris <span className="text-rose-400 font-semibold">Duplikat di File</span> untuk verifikasi perbandingan data.
+            Klik baris <span className="text-rose-600 dark:text-rose-400 font-semibold">Duplikat di File</span> untuk verifikasi perbandingan data.
             Baris <span className="text-amber-500 font-semibold">Sudah Ada di DB</span> bisa di-centang untuk <strong>Timpa</strong> (hapus dari DB lalu import ulang).
           </p>
           <div className="overflow-x-auto rounded-xl border border-border/80 shadow-xs">
@@ -489,7 +489,7 @@ export function ImportPreviewPanel({
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="rounded-xl border border-border/80 bg-surface px-4 py-2 text-xs font-semibold hover:bg-surface-hover disabled:opacity-50 transition-all"
+            className="rounded-full liquid-glass-pill px-4 py-2 text-xs font-semibold hover:bg-surface-hover disabled:opacity-50 transition-all"
           >
             Batal
           </button>
@@ -497,7 +497,7 @@ export function ImportPreviewPanel({
             type="button"
             onClick={() => onConfirm([...forcedHashes])}
             disabled={busy || (preview.newCount === 0 && forcedHashes.size === 0)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-accent text-accent-foreground px-4 py-2 text-xs font-semibold hover:bg-accent-hover transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-full btn-liquid-primary px-4 py-2 text-xs font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {busy ? (
               <>

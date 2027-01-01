@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from "react";
 
 export interface Column<T> {
@@ -66,20 +65,20 @@ export function SortableTable<T>({
   }, [rows, columns, sortKey, sortDir]);
 
   return (
-    <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+    <div className="rounded-[22px] glass-surface-table overflow-hidden">
       {caption && (
-        <div className="px-4 py-3 bg-surface-subtle/70 border-b border-border/80 flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-wider text-foreground">
+        <div className="px-5 py-3.5 border-b border-border/80 flex items-center justify-between">
+          <span className="text-xs font-semibold tracking-[-0.01em] text-foreground">
             {caption}
           </span>
-          <span className="text-[11px] font-mono text-muted bg-surface border border-border/60 rounded px-1.5 py-0.5 font-medium">
+          <span className="text-[11px] tabular-nums text-muted bg-surface-subtle border border-border/60 rounded-full px-2.5 py-0.5 font-medium">
             {sorted.length} baris
           </span>
         </div>
       )}
       <div className="overflow-x-auto">
         <table className="w-full text-xs">
-          <thead className="bg-surface-subtle/60 border-b border-border/80">
+          <thead className="bg-surface-subtle/70 border-b border-border/80">
             <tr>
               {columns.map((col) => {
                 const active = sortKey === col.key;
@@ -87,14 +86,14 @@ export function SortableTable<T>({
                   <th
                     key={col.key}
                     onClick={() => toggleSort(col.key)}
-                    className={`px-4 py-2.5 font-semibold text-[11px] uppercase tracking-wider cursor-pointer select-none whitespace-nowrap transition-colors ${
-                      active ? "text-accent bg-accent/5 font-bold" : "text-muted hover:text-foreground"
+                    className={`px-4 py-2.5 font-semibold text-[11px] tracking-wide cursor-pointer select-none whitespace-nowrap transition-colors ${
+                      active ? "text-accent bg-accent/6" : "text-muted hover:text-foreground"
                     } ${col.align === "right" ? "text-right" : "text-left"}`}
                   >
                     <span className="inline-flex items-center gap-1">
                       {col.label}
-                      <span className="text-[10px] opacity-70">
-                        {active ? (sortDir === "asc" ? "▲" : "▼") : ""}
+                      <span className="text-[10px] opacity-80">
+                        {active ? (sortDir === "asc" ? "↑" : "↓") : ""}
                       </span>
                     </span>
                   </th>
@@ -111,13 +110,13 @@ export function SortableTable<T>({
               </tr>
             )}
             {sorted.map((row) => (
-              <tr key={rowKey(row)} className="hover:bg-surface-hover/70 transition-colors">
+              <tr key={rowKey(row)} className="hover:bg-surface-hover transition-colors">
                 {columns.map((col) => (
                   <td
                     key={col.key}
                     className={`px-4 py-2.5 ${
                       col.align === "right"
-                        ? "text-right font-mono tabular-nums text-foreground font-medium"
+                        ? "text-right tabular-nums text-foreground font-medium"
                         : "text-left text-foreground"
                     }`}
                   >
@@ -129,13 +128,13 @@ export function SortableTable<T>({
           </tbody>
           {showTotal && sorted.length > 0 && (
             <tfoot>
-              <tr className="border-t-2 border-border/80 bg-surface-subtle/60">
+              <tr className="border-t-2 border-border/80 bg-surface-subtle/70">
                 {columns.map((col, idx) => (
                   <td
                     key={col.key}
-                    className={`px-4 py-2.5 font-bold ${
+                    className={`px-4 py-2.5 font-semibold ${
                       col.align === "right"
-                        ? "text-right font-mono tabular-nums text-foreground"
+                        ? "text-right tabular-nums text-foreground"
                         : "text-left text-foreground"
                     }`}
                   >

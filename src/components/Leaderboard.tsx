@@ -23,11 +23,11 @@ export function Leaderboard({
   return (
     <div
       style={{ animationDelay: `${delayMs}ms` }}
-      className="animate-enter rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden"
+      className="animate-enter rounded-[22px] glass-surface-table overflow-hidden"
     >
-      <div className="px-4 py-3 bg-surface-subtle/70 border-b border-border/80 flex items-center justify-between">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">{title}</h3>
-        <span className="text-[11px] font-mono text-muted bg-surface border border-border/60 rounded px-2 py-0.5">
+      <div className="px-5 py-3.5 border-b border-border/80 flex items-center justify-between">
+        <h3 className="text-xs font-semibold tracking-[-0.01em] text-foreground">{title}</h3>
+        <span className="text-[11px] tabular-nums text-muted bg-surface-subtle border border-border/60 rounded-full px-2.5 py-0.5 font-medium">
           Top {rows.length}
         </span>
       </div>
@@ -45,18 +45,18 @@ export function Leaderboard({
                 key={r.id}
                 to={r.href}
                 style={{ animationDelay: `${delayMs + i * 40}ms` }}
-                className="animate-enter group block px-4 py-3 hover:bg-surface-hover/70 transition-all"
+                className="animate-enter group block px-5 py-3 hover:bg-surface-hover transition-all"
               >
                 <div className="flex items-center justify-between gap-3 mb-2">
                   <div className="flex items-center min-w-0 gap-2.5">
                     <span
-                      className={`inline-flex items-center justify-center w-6 h-6 rounded-md text-[11px] font-bold font-mono shrink-0 transition-transform group-hover:scale-105 shadow-2xs ${
+                      className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-bold tabular-nums shrink-0 transition-transform group-hover:scale-105 ${
                         rank === 1
-                          ? "bg-amber-500/20 text-amber-500 border border-amber-500/40 font-black"
+                          ? "bg-amber-500/18 text-amber-600 dark:text-amber-400 border border-amber-500/35"
                           : rank === 2
-                          ? "bg-slate-400/20 text-slate-300 border border-slate-400/40 font-bold"
+                          ? "bg-slate-500/15 text-slate-600 dark:text-slate-300 border border-slate-400/35"
                           : rank === 3
-                          ? "bg-orange-500/20 text-orange-400 border border-orange-500/40 font-bold"
+                          ? "bg-orange-500/18 text-orange-600 dark:text-orange-400 border border-orange-500/35"
                           : "bg-surface-subtle text-muted border border-border/60 font-medium"
                       }`}
                     >
@@ -67,18 +67,21 @@ export function Leaderboard({
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0 font-mono text-xs">
+                  <div className="flex items-center gap-3 shrink-0 tabular-nums text-xs">
                     <span className="text-[11px] text-muted">{formatNumber(r.qty)} pcs</span>
-                    <span className="font-bold text-foreground tabular-nums">{formatRupiah(r.subtotal)}</span>
+                    <span className="font-semibold text-foreground">{formatRupiah(r.subtotal)}</span>
                   </div>
                 </div>
 
-                <div className="w-full h-1.5 bg-surface-subtle rounded-full overflow-hidden ml-8.5" style={{ width: "calc(100% - 2.25rem)" }}>
+                <div
+                  className="w-full h-1.5 bg-surface-subtle rounded-full overflow-hidden ml-8.5"
+                  style={{ width: "calc(100% - 2.25rem)" }}
+                >
                   <div
                     className={`animate-bar-grow h-full rounded-full transition-all duration-300 ${
                       isTop3
-                        ? "bg-gradient-to-r from-blue-500 to-sky-400"
-                        : "bg-slate-500/60"
+                        ? "bg-gradient-to-r from-[#007aff] to-[#38bdf8]"
+                        : "bg-slate-400/60 dark:bg-slate-500/60"
                     }`}
                     style={{
                       width: `${pct}%`,
@@ -94,4 +97,3 @@ export function Leaderboard({
     </div>
   );
 }
-

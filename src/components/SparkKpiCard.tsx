@@ -1,4 +1,3 @@
-
 import { useEffect, useId, useState } from "react";
 import { Area, AreaChart, ResponsiveContainer } from "recharts";
 import { useCountUp } from "@/hooks/useCountUp";
@@ -47,21 +46,20 @@ export function SparkKpiCard({
   return (
     <div
       style={{ animationDelay: `${delayMs}ms` }}
-      className="animate-enter group relative rounded-xl border border-border/80 bg-surface p-4 shadow-xs hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between overflow-hidden"
+      className="animate-enter group relative rounded-[22px] glass-surface-card p-4 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden"
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-accent/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       <div>
         <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted/80">
+          <span className="text-xs font-medium tracking-[-0.01em] text-muted">
             {label}
           </span>
           {trendPct !== null ? (
             <span
               title={compareTooltip}
-              className={`inline-flex items-center gap-1 text-[11px] font-mono font-medium px-2 py-0.5 rounded-full border shadow-2xs ${
+              className={`inline-flex items-center gap-1 text-[11px] font-semibold tabular-nums px-2.5 py-0.5 rounded-full border ${
                 positive
-                  ? "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20"
-                  : "text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20"
+                  ? "text-emerald-600 dark:text-emerald-400 bg-emerald-500/12 border-emerald-500/25"
+                  : "text-rose-600 dark:text-rose-400 bg-rose-500/12 border-rose-500/25"
               }`}
             >
               <svg
@@ -80,25 +78,25 @@ export function SparkKpiCard({
               <span>{Math.abs(trendPct).toFixed(1)}%</span>
             </span>
           ) : (
-            <span className="inline-flex items-center text-[10px] font-mono text-muted bg-surface-subtle px-1.5 py-0.5 rounded border border-border/50">
+            <span className="inline-flex items-center text-[10px] font-medium text-muted bg-surface-subtle px-2 py-0.5 rounded-full border border-border/60">
               Periode ini
             </span>
           )}
         </div>
 
-        <div className="text-xl xl:text-2xl font-bold font-mono tracking-tight tabular-nums text-foreground">
+        <div className="text-xl xl:text-2xl font-semibold tracking-[-0.03em] tabular-nums text-foreground">
           {displayValue}
         </div>
 
         {hint && (
-          <div className="text-[11px] text-muted font-medium mt-1">
+          <div className="text-xs text-muted font-medium mt-1">
             {hint}
           </div>
         )}
         {compareLabel && (
           <div
             title={compareTooltip}
-            className="text-[10px] font-medium mt-0.5 text-muted/90 truncate"
+            className="text-[11px] font-medium mt-0.5 text-muted/90 truncate"
           >
             {compareLabel}
           </div>
@@ -111,7 +109,7 @@ export function SparkKpiCard({
             <AreaChart data={sparkData} margin={{ top: 2, right: 0, bottom: 0, left: 0 }}>
               <defs>
                 <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--chart-line)" stopOpacity={0.25} />
+                  <stop offset="0%" stopColor="var(--chart-line)" stopOpacity={0.28} />
                   <stop offset="100%" stopColor="var(--chart-line)" stopOpacity={0.0} />
                 </linearGradient>
               </defs>

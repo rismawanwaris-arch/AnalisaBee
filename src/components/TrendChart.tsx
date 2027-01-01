@@ -83,13 +83,13 @@ export function TrendChart({ data }: { data: TrendPoint[] }) {
               if (!active || !payload || !payload.length) return null;
               const val = Number(payload[0].value);
               return (
-                <div className="rounded-xl border border-border/80 bg-surface/95 backdrop-blur-md p-3 shadow-lg text-xs space-y-1">
-                  <div className="font-medium text-muted font-mono">{formatDate(String(label))}</div>
-                  <div className="text-sm font-bold font-mono tabular-nums text-foreground flex items-center gap-1.5">
+                <div className="rounded-[16px] liquid-glass-popover p-3 text-xs space-y-1">
+                  <div className="font-medium text-muted">{formatDate(String(label))}</div>
+                  <div className="text-sm font-semibold tabular-nums tracking-[-0.02em] text-foreground flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-accent inline-block" />
                     {formatRupiah(val)}
                   </div>
-                  <div className="text-[10px] text-muted">Omzet Penjualan</div>
+                  <div className="text-[11px] text-muted">Omzet Penjualan</div>
                 </div>
               );
             }}

@@ -111,19 +111,19 @@ export function PurchaseBatchHistory({
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">Riwayat Batch Import Pembelian</h2>
+        <h2 className="text-xs font-semibold text-foreground uppercase tracking-wider">Riwayat Batch Import Pembelian</h2>
         <div className="flex flex-wrap items-center gap-2">
           {overallStart && overallEnd && (
-            <span className="text-[11px] font-mono text-muted bg-surface border border-border/80 rounded px-2 py-0.5">
+            <span className="text-[11px] tabular-nums text-muted bg-surface-subtle border border-border/80 rounded-full px-2.5 py-0.5">
               Data tersedia: {formatPeriod(overallStart, overallEnd)}
             </span>
           )}
-          <span className="text-[11px] font-mono text-muted bg-surface border border-border/80 rounded px-2 py-0.5">
+          <span className="text-[11px] tabular-nums text-muted bg-surface-subtle border border-border/80 rounded-full px-2.5 py-0.5">
             {history.length} batch
           </span>
         </div>
       </div>
-      <div className="overflow-x-auto rounded-xl border border-border/80 bg-surface shadow-xs">
+      <div className="overflow-x-auto rounded-[22px] glass-surface-table">
         <table className="w-full text-xs">
           <thead className="bg-surface-subtle/70 text-muted text-left border-b border-border/80">
             <tr>

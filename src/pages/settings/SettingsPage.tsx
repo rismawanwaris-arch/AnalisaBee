@@ -1641,7 +1641,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 0. Akun & Sesi Aktif ─────────────────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("akun-sesi")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -2231,7 +2231,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 0b. Manajemen Peran ──────────────────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("manajemen-peran")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -2394,7 +2394,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 0c. Backup & Restore ─────────────────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("backup-restore")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -2517,7 +2517,7 @@ export function SettingsPage() {
       />
 
       {/* ── 0. Presisi Desimal Laporan Target ───────────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("presisi-desimal-target")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -2607,7 +2607,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 1. Nominal Target Harian — Bandung ───────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("nominal-target")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -2696,7 +2696,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 1b. Nominal Target Harian — Cimahi ──────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("nominal-target-cimahi")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -2785,7 +2785,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 1c. Pemetaan Cabang Outlet ───────────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("cabang-outlet")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -2856,7 +2856,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 2. Pemetaan Kategori POS — Target Harian ──────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("kategori-group")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -2961,7 +2961,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 2b. Pemetaan Kategori POS — Poin & Papan Poin ──────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("kategori-group-points")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -3066,7 +3066,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 3. Pemetaan Alias Nama Outlet ─────────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("alias-outlet")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -3224,7 +3224,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 4. Siklus Cut-off Periode Bulanan ─────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("siklus-periode")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -3431,7 +3431,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 5. Pegawai Dikecualikan dari Poin ─────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("pegawai-dikecualikan")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -3530,7 +3530,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 6. Poin Khusus per Item / SKU ─────────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("poin-per-item")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -3736,7 +3736,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 7. Item Dikecualikan dari Poin ────────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("item-dikecualikan")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -3815,7 +3815,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 8. Poin Default per Item Group ───────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("poin-per-group")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -3910,7 +3910,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 9. Visibilitas Outlet ─────────────────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("visibilitas-outlet")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0 flex-wrap">
@@ -4020,7 +4020,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 10. Visibilitas Pegawai ───────────────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("visibilitas-pegawai")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0 flex-wrap">
@@ -4130,7 +4130,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 10b. Master Item per Cabang ──────────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("master-item")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0 flex-wrap">
@@ -4150,7 +4150,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 11. Visibilitas Item ──────────────────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button type="button" onClick={() => toggleSection("visibilitas-item")}
           className="w-full flex items-center justify-between gap-3 px-5 py-3.5 text-left hover:bg-surface-hover/50 transition-colors">
           <div className="flex items-center gap-2.5 min-w-0 flex-wrap">
@@ -4271,7 +4271,7 @@ export function SettingsPage() {
       </div>
 
       {/* ── 12. Visibilitas Menu Sidebar ──────────────────────── */}
-      <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+      <div className="rounded-[22px] glass-surface-card overflow-hidden">
         <button
           type="button"
           onClick={() => toggleSection("visibilitas-menu")}

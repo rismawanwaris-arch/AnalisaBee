@@ -83,7 +83,7 @@ export function JamOperasionalPage({ branch = "BANDUNG" }: { branch?: "BANDUNG" 
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-border/80 bg-surface p-3.5 flex flex-wrap items-center gap-3 shadow-xs">
+      <div className="rounded-[22px] glass-surface-card p-3.5 flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2">
           <label htmlFor="jam-operasional-date" className="text-xs font-semibold text-muted">Tanggal:</label>
           <input
@@ -135,10 +135,10 @@ export function JamOperasionalPage({ branch = "BANDUNG" }: { branch?: "BANDUNG" 
         </div>
       ) : (
         <>
-          <div className="rounded-xl border border-border/80 bg-surface p-5 shadow-xs space-y-2">
+          <div className="rounded-[22px] glass-surface-card p-5 space-y-2">
             <div>
-              <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">Kurva Jam Sibuk Transaksi</h2>
-              <p className="text-[11px] text-muted">
+              <h2 className="text-xs font-semibold tracking-[-0.01em] text-foreground">Kurva Jam Sibuk Transaksi</h2>
+              <p className="text-xs text-muted">
                 Distribusi frekuensi volume transaksi harian berdasarkan waktu struk
               </p>
             </div>
@@ -155,11 +155,13 @@ export function JamOperasionalPage({ branch = "BANDUNG" }: { branch?: "BANDUNG" 
                     <YAxis fontSize={11} stroke="var(--border)" tick={{ fill: "var(--muted)", fontFamily: "var(--font-mono)" }} allowDecimals={false} />
                     <Tooltip
                       contentStyle={{
-                        background: "var(--surface)",
+                        background: "var(--surface-overlay)",
+                        backdropFilter: "blur(18px)",
                         border: "1px solid var(--border)",
-                        borderRadius: 12,
+                        borderRadius: 16,
                         fontSize: 12,
-                        boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+                        color: "var(--foreground)",
+                        boxShadow: "var(--shadow-glass)",
                       }}
                       formatter={(v) => [`${formatNumber(Number(v))} transaksi`, "Volume"]}
                     />
@@ -177,16 +179,16 @@ export function JamOperasionalPage({ branch = "BANDUNG" }: { branch?: "BANDUNG" 
             )}
           </div>
 
-          <div className="rounded-xl border border-border/80 bg-surface p-5 shadow-xs space-y-3">
+          <div className="rounded-[22px] glass-surface-card p-5 space-y-3">
             <div>
-              <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
+              <h2 className="text-xs font-semibold tracking-[-0.01em] text-foreground">
                 Audit Jam Buka &amp; Tutup per Outlet
               </h2>
-              <p className="text-[11px] text-muted">
+              <p className="text-xs text-muted">
                 Waktu transaksi perdana (buka), pamungkas (tutup), dan jam paling padat
               </p>
             </div>
-            <div className="overflow-x-auto rounded-xl border border-border/80 shadow-xs">
+            <div className="overflow-x-auto rounded-[18px] glass-surface-table">
               <table className="w-full text-xs">
                 <thead className="bg-surface-subtle/70 text-muted text-left border-b border-border/80">
                   <tr>
@@ -216,18 +218,18 @@ export function JamOperasionalPage({ branch = "BANDUNG" }: { branch?: "BANDUNG" 
             </div>
           </div>
 
-          <div className="rounded-xl border border-border/80 bg-surface p-5 shadow-xs space-y-3">
+          <div className="rounded-[22px] glass-surface-card p-5 space-y-3">
             <div>
-              <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
+              <h2 className="text-xs font-semibold tracking-[-0.01em] text-foreground">
                 Heatmap Kepadatan Transaksi ({outlets.length} Outlet × 17 Jam)
               </h2>
-              <p className="text-[11px] text-muted">Intensitas warna hijau merepresentasikan kepadatan transaksi</p>
+              <p className="text-xs text-muted">Intensitas warna hijau merepresentasikan kepadatan transaksi</p>
             </div>
-            <div className="overflow-x-auto rounded-xl border border-border/80 shadow-xs">
+            <div className="overflow-x-auto rounded-[18px] glass-surface-table">
               <table className="text-xs border-collapse w-full">
                 <thead>
                   <tr className="border-b border-border/80">
-                    <th className="px-3 py-2 text-left bg-surface-subtle/80 text-muted font-semibold uppercase text-[11px] sticky left-0 z-10">Outlet</th>
+                    <th className="px-3 py-2 text-left bg-surface-solid text-muted font-semibold uppercase text-[11px] sticky left-0 z-10">Outlet</th>
                     {OPERATING_HOURS.map((h) => (
                       <th key={h} className="px-2 py-2 text-center bg-surface-subtle/80 text-muted font-mono font-semibold text-[11px]">
                         {String(h).padStart(2, "0")}
@@ -238,7 +240,7 @@ export function JamOperasionalPage({ branch = "BANDUNG" }: { branch?: "BANDUNG" 
                 <tbody className="divide-y divide-border/40 font-mono">
                   {data.heatmap.map((row) => (
                     <tr key={row.outletId} className="hover:bg-surface-hover/50 transition-colors">
-                      <td className="px-3 py-2 whitespace-nowrap bg-surface font-sans font-medium text-foreground sticky left-0 border-r border-border/60 z-10">
+                      <td className="px-3 py-2 whitespace-nowrap bg-surface-solid font-sans font-medium text-foreground sticky left-0 border-r border-border/60 z-10">
                         {row.outlet}
                       </td>
                       {OPERATING_HOURS.map((h) => {

@@ -77,7 +77,7 @@ export function ActivityLogPage() {
       </div>
 
       {/* Filter bar */}
-      <div className="rounded-xl border border-border/80 bg-surface p-4 shadow-xs">
+      <div className="rounded-[22px] glass-surface-card p-4">
         <div className="flex flex-wrap items-end gap-3">
           <div className="flex flex-col gap-1">
             <label htmlFor="activity-log-role" className="text-[10px] font-semibold uppercase tracking-wider text-muted">Role</label>
@@ -138,7 +138,7 @@ export function ActivityLogPage() {
           Tidak ada aktivitas yang tercatat.
         </div>
       ) : (
-        <div className="rounded-xl border border-border/80 bg-surface shadow-xs overflow-hidden">
+        <div className="rounded-[22px] glass-surface-table overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead className="bg-surface-subtle/80 text-muted text-left border-b border-border/80">
@@ -191,7 +191,7 @@ export function ActivityLogPage() {
                   type="button"
                   onClick={() => setPage((p) => Math.max(0, p - 1))}
                   disabled={page === 0}
-                  className="rounded-lg border border-border/80 bg-surface-subtle px-2.5 py-1 text-[11px] font-medium hover:bg-surface-hover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="rounded-full liquid-glass-pill px-3 py-1 text-[11px] font-medium hover:bg-surface-hover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   ← Sebelumnya
                 </button>
@@ -199,7 +199,7 @@ export function ActivityLogPage() {
                   type="button"
                   onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
                   disabled={page >= totalPages - 1}
-                  className="rounded-lg border border-border/80 bg-surface-subtle px-2.5 py-1 text-[11px] font-medium hover:bg-surface-hover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="rounded-full liquid-glass-pill px-3 py-1 text-[11px] font-medium hover:bg-surface-hover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   Berikutnya →
                 </button>

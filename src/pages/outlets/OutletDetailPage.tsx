@@ -133,19 +133,19 @@ export function OutletDetailPage() {
         <StatCard label="Jumlah Transaksi" value={`${formatNumber(detail.totals.transactionCount)} struk`} />
       </div>
 
-      <div className="rounded-xl border border-border/80 bg-surface p-5 shadow-xs">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-foreground mb-1">
+      <div className="rounded-[22px] glass-surface-card p-5">
+        <h2 className="text-xs font-semibold tracking-[-0.01em] text-foreground mb-1">
           Tren Omzet Harian
         </h2>
-        <p className="text-[11px] text-muted mb-3">Fluktuasi nilai omzet harian outlet ini</p>
+        <p className="text-xs text-muted mb-3">Fluktuasi nilai omzet harian outlet ini</p>
         <TrendChart data={detail.trend} />
       </div>
 
       <div>
-        <h2 className="text-xs font-bold uppercase tracking-wider text-foreground mb-2.5">
+        <h2 className="text-xs font-semibold tracking-[-0.01em] text-foreground mb-2.5">
           Top 20 Item Terlaris di Outlet Ini
         </h2>
-        <div className="overflow-x-auto rounded-xl border border-border/80 bg-surface shadow-xs">
+        <div className="overflow-x-auto rounded-[22px] glass-surface-table">
           <table className="w-full text-xs">
             <thead className="bg-surface-subtle/70 text-muted text-left border-b border-border/80">
               <tr>

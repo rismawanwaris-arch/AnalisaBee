@@ -58,23 +58,20 @@ export function LoginPage() {
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center p-4 bg-background overflow-hidden select-none">
-      {/* Ambient background glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-tr from-blue-600/15 via-indigo-600/10 to-sky-400/15 rounded-full blur-3xl pointer-events-none" />
-
+    <div className="relative min-h-screen flex flex-col items-center justify-center p-4 overflow-hidden select-none">
       {/* Top action: Theme switch */}
-      <div className="absolute top-4 right-4">
+      <div className="absolute top-4 right-4 z-10">
         <ThemeToggle />
       </div>
 
       <div className="relative w-full max-w-sm">
         {/* Brand Card */}
-        <div className="rounded-2xl border border-border/80 bg-surface/90 backdrop-blur-xl p-7 shadow-xl shadow-black/5 space-y-6">
+        <div className="rounded-[28px] liquid-glass-chrome p-7 space-y-6">
           <div className="flex flex-col items-center text-center space-y-2">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-sky-400 text-white shadow-md shadow-blue-500/25 grid place-items-center text-lg font-black tracking-wider mb-1">
+            <div className="w-12 h-12 rounded-[15px] app-icon-glass text-white grid place-items-center text-lg font-bold tracking-tight mb-1">
               BE
             </div>
-            <h1 className="text-xl font-bold tracking-tight text-foreground">
+            <h1 className="text-xl font-semibold tracking-[-0.025em] text-foreground">
               Analisa<span className="text-accent">BEe</span>
             </h1>
             <p className="text-xs text-muted leading-relaxed">
@@ -141,7 +138,7 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-accent text-accent-foreground px-4 py-2.5 text-sm font-semibold hover:bg-accent-hover active:scale-[0.99] transition-all disabled:opacity-60 shadow-sm shadow-blue-500/20"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-full btn-liquid-primary px-4 py-2.5 text-sm font-semibold active:scale-[0.99] transition-all disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -173,7 +170,7 @@ export function LoginPage() {
                     href={board.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1 rounded-xl border border-border/80 bg-surface-subtle px-2 py-2 text-[11px] font-semibold text-foreground hover:bg-surface-hover/60 hover:border-accent/40 transition-all"
+                    className="flex items-center justify-center gap-1 rounded-full liquid-glass-pill px-2 py-1.5 text-[11px] font-semibold text-foreground hover:border-accent/40 transition-all"
                   >
                     {board.label}
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="shrink-0">
@@ -194,7 +191,7 @@ export function LoginPage() {
                     href={board.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1 rounded-xl border border-border/80 bg-surface-subtle px-2 py-2 text-[11px] font-semibold text-foreground hover:bg-surface-hover/60 hover:border-accent/40 transition-all"
+                    className="flex items-center justify-center gap-1 rounded-full liquid-glass-pill px-2 py-1.5 text-[11px] font-semibold text-foreground hover:border-accent/40 transition-all"
                   >
                     {board.label}
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="shrink-0">

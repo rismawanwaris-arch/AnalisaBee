@@ -252,7 +252,7 @@ export function EmployeesPage() {
       </div>
 
       {/* Filter bar */}
-      <div className="rounded-xl border border-border/80 bg-surface p-4 shadow-xs space-y-3">
+      <div className="relative z-20 rounded-[22px] glass-surface-card p-4 space-y-3">
         {/* Row 1: dates + shortcuts */}
         <div className="flex flex-wrap items-end gap-3">
           <div className="flex flex-col gap-1 min-w-0">
@@ -282,7 +282,7 @@ export function EmployeesPage() {
                 key={s.label}
                 type="button"
                 onClick={() => applyShortcut(s)}
-                className="rounded-lg border border-border/80 bg-surface-subtle px-2.5 py-1.5 text-[11px] font-medium text-muted hover:text-foreground hover:bg-surface-hover transition-colors"
+                className="rounded-full liquid-glass-pill px-3 py-1 text-[11px] font-medium text-muted hover:text-foreground hover:bg-surface-hover transition-colors"
               >
                 {s.label}
               </button>

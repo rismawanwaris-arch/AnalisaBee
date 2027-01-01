@@ -86,10 +86,10 @@ export function AppLayout() {
 
   if (authenticated === null) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background text-muted text-xs">
-        <div className="flex items-center gap-2">
+      <div className="min-h-screen flex items-center justify-center text-muted text-xs p-4">
+        <div className="liquid-glass-pill rounded-full px-4 py-2 flex items-center gap-2.5">
           <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
-          <span>Memeriksa sesi pengguna...</span>
+          <span className="font-medium text-foreground">Memeriksa sesi pengguna...</span>
         </div>
       </div>
     );
@@ -110,9 +110,9 @@ export function AppLayout() {
     const fallback = FEATURE_KEYS.find((k) => canAccess(k));
     if (fallback) return <Navigate to={FEATURE_PATHS[fallback]} replace />;
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background text-center p-6">
-        <div className="max-w-sm space-y-2">
-          <p className="text-sm font-semibold text-foreground">Belum ada akses fitur</p>
+      <div className="min-h-screen flex items-center justify-center text-center p-6">
+        <div className="max-w-sm rounded-[24px] glass-surface-card p-6 space-y-2">
+          <p className="text-sm font-semibold tracking-[-0.01em] text-foreground">Belum ada akses fitur</p>
           <p className="text-xs text-muted leading-relaxed">
             Akun Anda belum diberi akses ke fitur mana pun. Hubungi master untuk mengatur peran akun Anda.
           </p>
@@ -122,11 +122,11 @@ export function AppLayout() {
   }
 
   return (
-    <div className="flex min-h-screen items-start">
+    <div className="flex min-h-screen items-start md:p-3.5 md:gap-3.5">
       <Sidebar status={status} />
       <div className="flex-1 flex flex-col min-w-0 self-stretch">
         <Topbar />
-        <main className="flex-1 px-4 py-4 md:px-5 md:py-5 max-w-[1680px] w-full space-y-4">
+        <main className="flex-1 px-3.5 py-4 md:px-2 md:py-4 max-w-[1680px] w-full mx-auto space-y-4">
           <Outlet />
         </main>
       </div>

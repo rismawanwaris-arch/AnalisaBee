@@ -95,21 +95,18 @@ export function ForgotPasswordPage({ initialMode = "request" }: ForgotPasswordPa
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center p-4 bg-background overflow-hidden select-none">
-      {/* Ambient background glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-tr from-blue-600/15 via-indigo-600/10 to-sky-400/15 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="absolute top-4 right-4">
+    <div className="relative min-h-screen flex flex-col items-center justify-center p-4 overflow-hidden select-none">
+      <div className="absolute top-4 right-4 z-10">
         <ThemeToggle />
       </div>
 
       <div className="relative w-full max-w-sm">
-        <div className="rounded-2xl border border-border/80 bg-surface/90 backdrop-blur-xl p-7 shadow-xl shadow-black/5 space-y-5">
+        <div className="rounded-[28px] liquid-glass-chrome p-7 space-y-5">
           <div className="flex flex-col items-center text-center space-y-2">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-sky-400 text-white shadow-md shadow-blue-500/25 grid place-items-center text-lg font-black tracking-wider mb-1">
+            <div className="w-12 h-12 rounded-[15px] app-icon-glass text-white grid place-items-center text-lg font-bold tracking-tight mb-1">
               BE
             </div>
-            <h1 className="text-xl font-bold tracking-tight text-foreground">
+            <h1 className="text-xl font-semibold tracking-[-0.025em] text-foreground">
               Pemulihan Akun <span className="text-accent">AnalisaBEe</span>
             </h1>
             <p className="text-xs text-muted leading-relaxed">
@@ -120,14 +117,14 @@ export function ForgotPasswordPage({ initialMode = "request" }: ForgotPasswordPa
           </div>
 
           {/* Mode tabs */}
-          <div className="grid grid-cols-2 rounded-xl bg-surface-subtle p-1 border border-border/60">
+          <div className="grid grid-cols-2 rounded-full liquid-glass-pill p-1">
             <button
               type="button"
               onClick={() => switchMode("request")}
-              className={`rounded-lg py-1.5 text-xs font-semibold transition-all ${
+              className={`rounded-full py-1.5 text-xs font-semibold transition-all ${
                 mode === "request"
-                  ? "bg-surface text-foreground shadow-xs border border-border/60"
-                  : "text-muted hover:text-foreground"
+                  ? "bg-accent/15 text-accent shadow-2xs"
+                  : "text-muted hover:text-foreground font-medium"
               }`}
             >
               Ajukan Reset
@@ -135,10 +132,10 @@ export function ForgotPasswordPage({ initialMode = "request" }: ForgotPasswordPa
             <button
               type="button"
               onClick={() => switchMode("redeem")}
-              className={`rounded-lg py-1.5 text-xs font-semibold transition-all ${
+              className={`rounded-full py-1.5 text-xs font-semibold transition-all ${
                 mode === "redeem"
-                  ? "bg-surface text-foreground shadow-xs border border-border/60"
-                  : "text-muted hover:text-foreground"
+                  ? "bg-accent/15 text-accent shadow-2xs"
+                  : "text-muted hover:text-foreground font-medium"
               }`}
             >
               Punya Kode Reset
@@ -211,7 +208,7 @@ export function ForgotPasswordPage({ initialMode = "request" }: ForgotPasswordPa
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-accent text-accent-foreground px-4 py-2.5 text-sm font-semibold hover:bg-accent-hover active:scale-[0.99] transition-all disabled:opacity-60 shadow-sm shadow-blue-500/20"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full btn-liquid-primary px-4 py-2.5 text-sm font-semibold active:scale-[0.99] transition-all disabled:opacity-60"
                 >
                   {loading ? "Mengirim..." : "Kirim Permintaan Reset"}
                 </button>
@@ -311,7 +308,7 @@ export function ForgotPasswordPage({ initialMode = "request" }: ForgotPasswordPa
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-accent text-accent-foreground px-4 py-2.5 text-sm font-semibold hover:bg-accent-hover active:scale-[0.99] transition-all disabled:opacity-60 shadow-sm shadow-blue-500/20"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full btn-liquid-primary px-4 py-2.5 text-sm font-semibold active:scale-[0.99] transition-all disabled:opacity-60"
               >
                 {loading ? "Menyimpan..." : "Simpan Kata Sandi Baru"}
               </button>

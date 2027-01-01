@@ -316,13 +316,13 @@ export function CustomPointsPage({ branch = "BANDUNG" }: CustomPointsPageProps) 
   return (
     <div className="space-y-5">
       {/* Custom Point Source Picker */}
-      <div className="rounded-xl border border-border/80 bg-surface p-4 shadow-2xs space-y-3">
+      <div className="rounded-[22px] glass-surface-card p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-bold text-foreground">
+            <h2 className="text-sm font-semibold tracking-[-0.01em] text-foreground">
               Pilih Poin yang Akan Dijumlahkan ({activeSources.length} dipilih)
             </h2>
-            <p className="text-[11px] text-muted mt-0.5">
+            <p className="text-xs text-muted mt-0.5">
               Ceklis jenis poin apa saja yang ingin digabung ke dalam tabel di bawah.
             </p>
           </div>
@@ -330,14 +330,14 @@ export function CustomPointsPage({ branch = "BANDUNG" }: CustomPointsPageProps) 
             <button
               type="button"
               onClick={selectAllSources}
-              className="rounded-lg border border-border/80 bg-surface-subtle px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-surface-hover transition-all"
+              className="rounded-full liquid-glass-pill px-3 py-1 text-[11px] font-medium text-foreground hover:bg-surface-hover transition-all"
             >
               Pilih Semua
             </button>
             <button
               type="button"
               onClick={clearAllSources}
-              className="rounded-lg border border-border/80 bg-surface-subtle px-2.5 py-1 text-[11px] font-medium text-muted hover:text-foreground hover:bg-surface-hover transition-all"
+              className="rounded-full liquid-glass-pill px-3 py-1 text-[11px] font-medium text-muted hover:text-foreground hover:bg-surface-hover transition-all"
             >
               Hapus Semua
             </button>
@@ -384,7 +384,7 @@ export function CustomPointsPage({ branch = "BANDUNG" }: CustomPointsPageProps) 
       </div>
 
       {/* Period, Branch & Search Filters */}
-      <div className="rounded-xl border border-border/80 bg-surface p-4 shadow-2xs space-y-3">
+      <div className="rounded-[22px] glass-surface-card p-4 space-y-3">
         <div className="flex flex-wrap items-end gap-3">
           {/* Branch selector */}
           <div className="flex flex-col gap-1">
@@ -408,15 +408,15 @@ export function CustomPointsPage({ branch = "BANDUNG" }: CustomPointsPageProps) 
             <span className="text-[10px] font-semibold uppercase tracking-wider text-muted">
               Mode Periode
             </span>
-            <div className="inline-flex items-center gap-1 rounded-lg border border-border/80 bg-surface-subtle p-0.5">
+            <div className="inline-flex items-center gap-1 rounded-full liquid-glass-pill p-0.5">
               {(["month", "day", "range"] as Mode[]).map((m) => (
                 <button
                   key={m}
                   type="button"
                   onClick={() => setMode(m)}
-                  className={`px-2.5 py-1 text-xs rounded-md transition-all ${
+                  className={`px-3 py-1 text-xs rounded-full transition-all ${
                     mode === m
-                      ? "bg-surface text-foreground font-semibold shadow-2xs"
+                      ? "bg-accent/15 text-accent font-semibold shadow-2xs"
                       : "text-muted hover:text-foreground font-medium"
                   }`}
                 >
@@ -524,24 +524,24 @@ export function CustomPointsPage({ branch = "BANDUNG" }: CustomPointsPageProps) 
       {/* KPI Summary */}
       {selectedSources.length > 0 && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="rounded-xl border border-border/80 bg-surface p-3.5 shadow-2xs">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-muted">Pegawai</div>
-            <div className="text-lg font-bold text-foreground mt-1">{formatNumber(summary.employeeCount)}</div>
+          <div className="rounded-[20px] glass-surface-card p-4">
+            <div className="text-xs font-medium text-muted">Pegawai</div>
+            <div className="text-xl font-semibold tabular-nums tracking-[-0.02em] text-foreground mt-1">{formatNumber(summary.employeeCount)}</div>
           </div>
-          <div className="rounded-xl border border-border/80 bg-surface p-3.5 shadow-2xs">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-muted">Total Poin Gabungan</div>
-            <div className="text-lg font-bold text-accent mt-1">{formatNumber(summary.totalPoints)}</div>
+          <div className="rounded-[20px] glass-surface-card p-4">
+            <div className="text-xs font-medium text-muted">Total Poin Gabungan</div>
+            <div className="text-xl font-semibold tabular-nums tracking-[-0.02em] text-accent mt-1">{formatNumber(summary.totalPoints)}</div>
           </div>
-          <div className="rounded-xl border border-border/80 bg-surface p-3.5 shadow-2xs">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-muted">Total Qty</div>
-            <div className="text-lg font-bold text-foreground mt-1">{formatNumber(summary.totalQty)}</div>
+          <div className="rounded-[20px] glass-surface-card p-4">
+            <div className="text-xs font-medium text-muted">Total Qty</div>
+            <div className="text-xl font-semibold tabular-nums tracking-[-0.02em] text-foreground mt-1">{formatNumber(summary.totalQty)}</div>
           </div>
           {pointRate > 0 && (
-            <div className="rounded-xl border border-border/80 bg-surface p-3.5 shadow-2xs">
-              <div className="text-[10px] font-semibold uppercase tracking-wider text-muted">
+            <div className="rounded-[20px] glass-surface-card p-4">
+              <div className="text-xs font-medium text-muted">
                 Estimasi Insentif ({formatRupiah(pointRate)}/poin)
               </div>
-              <div className="text-lg font-bold text-emerald-700 dark:text-emerald-400 mt-1">
+              <div className="text-xl font-semibold tabular-nums tracking-[-0.02em] text-emerald-600 dark:text-emerald-400 mt-1">
                 {formatRupiah(summary.totalIncentive)}
               </div>
             </div>
